@@ -1705,10 +1705,10 @@
                 Exam Name: ${escapeHtml(exp.examName)} &nbsp;|&nbsp; Shift Date: ${escapeHtml(exp.examDate)}
               </td>
             </tr>
+            ${grandTotalRowHtml}
             <tr>
               ${headers.map(h => `<th style="border:1px solid #1e293b;padding:7px 8px;background:#0f172a;color:#ffffff;font-weight:bold;text-align:center;vertical-align:middle;">${escapeHtml(h)}</th>`).join('')}
             </tr>
-            ${grandTotalRowHtml}
             ${bodyRowsHtml}
           </table>
         </body>
