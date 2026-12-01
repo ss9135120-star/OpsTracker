@@ -189,41 +189,23 @@
         </button>
       </nav>
 
-      <!-- Right Live Badge + Sync + Export + Exit -->
+      <!-- Right Clean Refresh + Exit -->
       <div class="flex items-center gap-2 order-2 sm:order-3">
-        <div class="bg-black/30 border border-white/10 rounded-xl px-2.5 py-1 flex items-center gap-2.5">
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <span id="syncLabel" class="text-[9px] font-bold uppercase tracking-wider text-emerald-300">LIVE • 30S</span>
-            </div>
-            <p id="lastUpdated" class="text-[11px] font-mono-num font-bold text-white leading-tight">--:--:--</p>
-          </div>
-          <button onclick="fetchData(false)" title="Sync Now"
-            class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition active:scale-90">
-            <svg id="syncIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-            </svg>
-          </button>
-        </div>
+        <button onclick="fetchData(false)" title="Refresh Data"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/15 transition active:scale-95">
+          <svg id="syncIcon" class="w-3.5 h-3.5 text-blue-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <span class="hidden md:inline">Refresh</span>
+        </button>
 
-        <div class="bg-white/10 border border-white/15 rounded-xl p-0.5 flex items-center">
-          <button onclick="exportCSV()"
-            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white hover:bg-white/15 transition">
-            <svg class="w-3.5 h-3.5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-            </svg>
-            <span class="hidden md:inline">Export</span>
-          </button>
-
-          <button onclick="logout()"
-            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-200 hover:text-rose-200 hover:bg-rose-500/20 transition border-l border-white/10">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-            </svg>
-            <span class="hidden md:inline">Exit</span>
-          </button>
-        </div>
+        <button onclick="logout()"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-rose-200 bg-white/10 hover:bg-rose-500/20 border border-white/15 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+          </svg>
+          <span class="hidden md:inline">Exit</span>
+        </button>
       </div>
 
     </header>
@@ -532,8 +514,18 @@
               </button>
             </div>
 
-            <!-- Phase Toggle Buttons (ALL / TS / MD / ES) -->
-            <div id="phaseToggleGroup" class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200"></div>
+            <!-- Phase Toggle Buttons + Excel Export -->
+            <div class="flex flex-wrap items-center gap-2">
+              <div id="phaseToggleGroup" class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200"></div>
+
+              <button id="exportBreakdownExcelBtn" onclick="exportBreakdownExcel()"
+                class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-[#1e3a8a] hover:bg-[#172554] transition shadow-2xs">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                <span>Export Excel</span>
+              </button>
+            </div>
           </div>
 
           <!-- Clean 6 KPI Summary Cards -->
@@ -629,6 +621,7 @@
     let activeExamIdx = null;
     let activePhaseFilter = "ALL";
     let activeBreakdownEntity = "RM";
+    let currentBreakdownExport = null;
 
     const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -837,12 +830,7 @@
       isSyncing = true;
 
       const syncIcon = document.getElementById('syncIcon');
-      const syncLabel = document.getElementById('syncLabel');
-      const syncDot = document.getElementById('syncDot');
-
       if (syncIcon) syncIcon.classList.add('animate-spin');
-      if (syncLabel) syncLabel.textContent = "SYNCING...";
-      if (syncDot) syncDot.className = "w-1.5 h-1.5 rounded-full bg-amber-300 animate-ping";
 
       if (isFirstLoad && !silent) {
         document.getElementById('loadingState').classList.remove('hidden');
@@ -960,16 +948,12 @@
             applyFilters();
           }
         }
-
-        document.getElementById('lastUpdated').textContent = new Date().toLocaleTimeString();
       } catch (err) {
         if (!silent) alert("Data sync failed! Check Apps Script deployment.");
         console.error(err);
       } finally {
         isSyncing = false;
         if (syncIcon) syncIcon.classList.remove('animate-spin');
-        if (syncLabel) syncLabel.textContent = "LIVE • 30S";
-        if (syncDot) syncDot.className = "w-1.5 h-1.5 rounded-full bg-emerald-400";
       }
     }
 
@@ -1594,6 +1578,133 @@
       }
     }
 
+    function escapeHtml(str) {
+      return (str ?? "")
+        .toString()
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function exportBreakdownExcel() {
+      if (!currentBreakdownExport || !Array.isArray(currentBreakdownExport.rows) || currentBreakdownExport.rows.length === 0) {
+        alert("Export karne ke liye is view mein koi data nahi hai.");
+        return;
+      }
+
+      const exp = currentBreakdownExport;
+      const modeLabel = exp.isVendor ? "Vendor-Wise Pendency" : "RM-Wise Pendency";
+      const phaseLabel = exp.phaseFilter === "ALL" ? "All Phases" : getPhaseLabel(exp.phaseFilter);
+
+      const headers = [
+        "Exam Name",
+        "Service",
+        "Project Manager",
+        "Phase & Date",
+        exp.entityHeader,
+        "Total Center",
+        "Total Task",
+        "Task Completed",
+        "Task Pending",
+        "Center With 0 Task",
+        "App Login Done",
+        "App Login Pending",
+        "App Login Pending %",
+        "Task Pending %",
+        "Task Completed %"
+      ];
+
+      const bodyRowsHtml = exp.rows.map(item => {
+        const rowLoginPendPct = item.totalCenter > 0
+          ? ((item.appLoginPending / item.totalCenter) * 100).toFixed(1) + '%'
+          : '0.0%';
+        const rowTaskPendPct = item.totalTask > 0
+          ? ((item.taskPending / item.totalTask) * 100).toFixed(1) + '%'
+          : '0.0%';
+        const rowTaskCompPct = item.totalTask > 0
+          ? ((item.taskCompleted / item.totalTask) * 100).toFixed(1) + '%'
+          : '0.0%';
+
+        const cells = [
+          exp.examName,
+          exp.service,
+          exp.pm,
+          item.subText,
+          item.name,
+          item.totalCenter,
+          item.totalTask,
+          item.taskCompleted,
+          item.taskPending,
+          item.zeroTaskCenters,
+          item.appLoginDone,
+          item.appLoginPending,
+          rowLoginPendPct,
+          rowTaskPendPct,
+          rowTaskCompPct
+        ];
+
+        return `<tr>${cells.map((c, idx) => {
+          const align = idx >= 5 ? 'text-align:right;' : 'text-align:left;';
+          return `<td style="border:1px solid #cbd5e1;padding:6px 8px;${align}">${escapeHtml(c)}</td>`;
+        }).join('')}</tr>`;
+      }).join('');
+
+      const excelHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="UTF-8" />
+          <xml>
+            <x:ExcelWorkbook>
+              <x:ExcelWorksheets>
+                <x:ExcelWorksheet>
+                  <x:Name>Pendency Report</x:Name>
+                  <x:WorksheetOptions>
+                    <x:DisplayGridlines />
+                  </x:WorksheetOptions>
+                </x:ExcelWorksheet>
+              </x:ExcelWorksheets>
+            </x:ExcelWorkbook>
+          </xml>
+        </head>
+        <body style="font-family:Calibri,Arial,sans-serif;font-size:11pt;">
+          <table style="border-collapse:collapse;width:100%;">
+            <tr>
+              <td colspan="15" style="font-size:14pt;font-weight:bold;padding:8px;background:#1e3a8a;color:#ffffff;">
+                ${escapeHtml(exp.examName)} — ${escapeHtml(modeLabel)} (${escapeHtml(phaseLabel)})
+              </td>
+            </tr>
+            <tr>
+              <td colspan="15" style="font-size:10pt;padding:5px 8px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;">
+                Service: ${escapeHtml(exp.service)} | Project Manager: ${escapeHtml(exp.pm)} | Exam Date: ${escapeHtml(exp.examDate)}
+              </td>
+            </tr>
+            <tr>
+              ${headers.map(h => `<th style="border:1px solid #1e293b;padding:7px 8px;background:#0f172a;color:#ffffff;font-weight:bold;text-align:center;">${escapeHtml(h)}</th>`).join('')}
+            </tr>
+            ${bodyRowsHtml}
+          </table>
+        </body>
+        </html>`;
+
+      const safeExamSlug = exp.examName.replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '') || 'Exam';
+      const safeModeSlug = exp.isVendor ? 'Vendor_Wise' : 'RM_Wise';
+      const safePhaseSlug = exp.phaseFilter;
+      const fileName = `${safeExamSlug}_${safeModeSlug}_${safePhaseSlug}.xls`;
+
+      const blob = new Blob([excelHtml], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
     function renderPhaseBreakdown(exam) {
       const rmRows = getMatchingRows(allFeedSummary, exam.examName);
       const vendorRows = getMatchingRows(allVendorSummary, exam.examName);
@@ -1602,6 +1713,7 @@
       const phaseBadge = document.getElementById('drawerPhaseBadge');
 
       if (rmRows.length === 0 && vendorRows.length === 0) {
+        currentBreakdownExport = null;
         breakdownSec.classList.add('hidden');
         fallbackSec.classList.remove('hidden');
         phaseBadge.classList.add('hidden');
@@ -1695,6 +1807,7 @@
       `;
 
       if (visibleRows.length === 0) {
+        currentBreakdownExport = null;
         document.getElementById('phaseRmTableContainer').innerHTML = `
           <div class="py-8 text-center text-xs text-slate-500 bg-slate-50">
             No records available for this selection.
@@ -1750,6 +1863,17 @@
           };
         });
       }
+
+      currentBreakdownExport = {
+        examName: exam.examName,
+        service: exam.service,
+        pm: exam.pm,
+        examDate: exam.date,
+        isVendor: isVendor,
+        entityHeader: entityHeader,
+        phaseFilter: activePhaseFilter,
+        rows: rowsToRender
+      };
 
       document.getElementById('phaseRmTableContainer').innerHTML = `
         <div class="overflow-x-auto max-h-80">
@@ -1875,25 +1999,6 @@
       const drawer = document.getElementById('detailDrawer');
       drawer.classList.add('hidden');
       drawer.classList.remove('flex');
-    }
-
-    function exportCSV() {
-      const sourceRows = currentTab === "dashboard" ? allExams : filteredExams;
-      const fileName = `OpsView_${currentTab}_${new Date().toISOString().slice(0,10)}.csv`;
-      const cols = ["S.NO", "Exam name", "DATE", "Project Manager", "Services", "No. Of Centers", "Total Task", "Task Completed", "Task pending", "APP LOGIN", "App Login Done %", "Task Completed %", "Remarks"];
-
-      let csvContent = cols.join(",") + "\n";
-      sourceRows.forEach(r => {
-        const rowArr = [r.sno, r.examName, r.date, r.pm, r.service, r.centers, r.totalTask, r.completed, r.pending, r.appLogin, r.loginPct, r.taskPct, r.remarks || ""]
-          .map(v => `"${v.replace(/"/g, '""')}"`);
-        csvContent += rowArr.join(",") + "\n";
-      });
-
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = fileName;
-      link.click();
     }
   </script>
 </body>
