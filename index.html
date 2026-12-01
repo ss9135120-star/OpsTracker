@@ -13,6 +13,11 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #f4f7fb;
       color: #0f172a;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    html.dark body {
+      background-color: #0b1120;
+      color: #e2e8f0;
     }
     .font-brand {
       font-family: 'Space Grotesk', 'Inter', sans-serif;
@@ -24,20 +29,39 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.28);
     }
+    html.dark .navy-header-bar {
+      background: linear-gradient(90deg, #090d16 0%, #0f172a 55%, #172554 100%);
+      border-bottom: 1px solid #1e293b;
+      box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.55);
+    }
     .corp-card {
       background-color: #ffffff;
       border: 1px solid #e2e8f0;
       box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.05), 0 1px 3px 0 rgba(15, 23, 42, 0.03);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
     .corp-card:hover {
       border-color: #cbd5e1;
       box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.08);
     }
+    html.dark .corp-card {
+      background-color: #111827;
+      border: 1px solid #1e293b;
+      box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.45);
+    }
+    html.dark .corp-card:hover {
+      border-color: #334155;
+      box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.65);
+    }
     .corp-login-card {
       background-color: #ffffff;
       border: 1px solid #e2e8f0;
       box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.12);
+    }
+    html.dark .corp-login-card {
+      background-color: #111827;
+      border: 1px solid #1e293b;
+      box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.65);
     }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -60,6 +84,21 @@
       border-color: #1d4ed8;
       background-color: #ffffff;
       box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    html.dark .pro-select {
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+    }
+    html.dark .pro-select:hover {
+      border-color: #475569;
+      background-color: #1e293b;
+    }
+    html.dark .pro-select:focus {
+      outline: none;
+      border-color: #3b82f6;
+      background-color: #0f172a;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
     }
     .period-strip {
       display: grid;
@@ -85,17 +124,29 @@
       height: 32px;
       animation: spin 0.8s linear infinite;
     }
+    html.dark .loader {
+      border: 3px solid #1e293b;
+      border-top: 3px solid #3b82f6;
+    }
     @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    html.dark ::-webkit-scrollbar-track { background: #0f172a; }
+    html.dark ::-webkit-scrollbar-thumb { background: #334155; }
+    html.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
   </style>
+  <script>
+    if (localStorage.getItem("opsview_theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
 </head>
-<body class="min-h-screen lg:h-screen lg:overflow-hidden antialiased selection:bg-blue-500/20 selection:text-blue-900">
+<body class="min-h-screen lg:h-screen lg:overflow-hidden antialiased selection:bg-blue-500/20 selection:text-blue-900 dark:selection:bg-blue-400/25 dark:selection:text-blue-100">
 
   <!-- CLEAN CORPORATE LOGIN SCREEN -->
-  <div id="loginScreen" class="min-h-screen w-full flex items-center justify-center px-4 py-8 bg-slate-100">
+  <div id="loginScreen" class="min-h-screen w-full flex items-center justify-center px-4 py-8 bg-slate-100 dark:bg-[#0b1120]">
     <div id="loginCardBox" class="corp-login-card w-full max-w-sm rounded-2xl p-7 sm:p-8 space-y-6">
       <div class="text-center space-y-2">
         <div class="w-14 h-14 rounded-2xl bg-[#1e3a8a] flex items-center justify-center mx-auto shadow-md">
@@ -103,32 +154,32 @@
             <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
           </svg>
         </div>
-        <h2 class="font-brand text-xl sm:text-2xl font-bold text-slate-900 pt-1">OPSVIEW TRACKER</h2>
-        <p class="text-xs text-slate-500 font-medium">innovatiview india limited</p>
+        <h2 class="font-brand text-xl sm:text-2xl font-bold text-slate-900 dark:text-white pt-1">OPSVIEW TRACKER</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">innovatiview india limited</p>
       </div>
 
       <form onsubmit="handleLogin(event)" class="space-y-4">
         <div>
-          <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Operator ID</label>
+          <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">Operator ID</label>
           <div class="relative">
             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
             </svg>
             <input type="text" id="loginUser" required placeholder="Enter Operator ID" autocomplete="username"
-              class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-700 focus:bg-white focus:ring-2 focus:ring-blue-500/15 transition" />
+              class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-700 dark:focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/15 transition" />
           </div>
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Access Key</label>
+          <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">Access Key</label>
           <div class="relative">
             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
             </svg>
             <input type="password" id="loginPass" required placeholder="••••••••" autocomplete="current-password"
-              class="w-full pl-10 pr-11 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-700 focus:bg-white focus:ring-2 focus:ring-blue-500/15 transition" />
+              class="w-full pl-10 pr-11 py-2.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-700 dark:focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/15 transition" />
             <button type="button" onclick="togglePassVisibility()" title="Show / Hide Access Key"
-              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition p-1">
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition p-1">
               <svg id="eyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
@@ -137,7 +188,7 @@
           </div>
         </div>
 
-        <p id="loginError" class="text-xs text-rose-600 font-semibold hidden">Invalid Operator ID or Access Key.</p>
+        <p id="loginError" class="text-xs text-rose-600 dark:text-rose-400 font-semibold hidden">Invalid Operator ID or Access Key.</p>
 
         <button type="submit" class="w-full bg-[#1e3a8a] hover:bg-[#172554] active:scale-[0.99] text-white font-bold text-sm py-3 rounded-xl transition shadow-sm">
           Sign In →
@@ -189,14 +240,14 @@
         </button>
       </nav>
 
-      <!-- Right Clean Refresh + Exit -->
+      <!-- Right Theme Toggle + Exit -->
       <div class="flex items-center gap-2 order-2 sm:order-3">
-        <button onclick="fetchData(false)" title="Refresh Data"
+        <button onclick="toggleTheme()" id="themeToggleBtn" title="Toggle Dark / Light Mode"
           class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/15 transition active:scale-95">
-          <svg id="syncIcon" class="w-3.5 h-3.5 text-blue-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          <svg id="themeIcon" class="w-3.5 h-3.5 text-blue-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
           </svg>
-          <span class="hidden md:inline">Refresh</span>
+          <span id="themeLabel" class="hidden md:inline">Dark Mode</span>
         </button>
 
         <button onclick="logout()"
@@ -216,7 +267,7 @@
       <!-- LOADING STATE -->
       <div id="loadingState" class="corp-card rounded-2xl py-24 flex flex-col items-center justify-center gap-3">
         <div class="loader"></div>
-        <p class="text-xs uppercase tracking-widest text-blue-800 font-bold">Establishing Live Multi-Sheet Link...</p>
+        <p class="text-xs uppercase tracking-widest text-blue-800 dark:text-blue-400 font-bold">Establishing Live Multi-Sheet Link...</p>
       </div>
 
       <!-- TAB 1: DASHBOARD VIEW -->
@@ -224,82 +275,82 @@
 
         <!-- 7 KPI METRICS STRIP -->
         <section class="corp-card rounded-2xl overflow-hidden shrink-0">
-          <div class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
-            <div class="p-4 flex items-center justify-between gap-2 hover:bg-slate-50/80 transition">
+          <div class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800">
+            <div class="p-4 flex items-center justify-between gap-2 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
               <div class="flex items-stretch gap-3 min-w-0">
-                <span class="w-1 rounded-full bg-slate-800 shrink-0"></span>
+                <span class="w-1 rounded-full bg-slate-800 dark:bg-slate-300 shrink-0"></span>
                 <div class="min-w-0">
-                  <p id="kpi-centers" class="text-xl sm:text-2xl font-extrabold font-mono-num text-slate-900 tracking-tight leading-none">--</p>
-                  <p class="text-[10px] uppercase tracking-wider font-bold text-slate-500 mt-1.5 truncate">No. Of Centers</p>
+                  <p id="kpi-centers" class="text-xl sm:text-2xl font-extrabold font-mono-num text-slate-900 dark:text-white tracking-tight leading-none">--</p>
+                  <p class="text-[10px] uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 mt-1.5 truncate">No. Of Centers</p>
                 </div>
               </div>
-              <span class="w-5 h-2 rounded-full bg-slate-200 shrink-0"></span>
+              <span class="w-5 h-2 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0"></span>
             </div>
 
-            <div class="p-4 flex items-center justify-between gap-2 hover:bg-slate-50/80 transition">
+            <div class="p-4 flex items-center justify-between gap-2 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
               <div class="flex items-stretch gap-3 min-w-0">
-                <span class="w-1 rounded-full bg-blue-700 shrink-0"></span>
+                <span class="w-1 rounded-full bg-blue-700 dark:bg-blue-500 shrink-0"></span>
                 <div class="min-w-0">
-                  <p id="kpi-total" class="text-xl sm:text-2xl font-extrabold font-mono-num text-blue-900 tracking-tight leading-none">--</p>
-                  <p class="text-[10px] uppercase tracking-wider font-bold text-slate-500 mt-1.5 truncate">Total Task</p>
+                  <p id="kpi-total" class="text-xl sm:text-2xl font-extrabold font-mono-num text-blue-900 dark:text-blue-300 tracking-tight leading-none">--</p>
+                  <p class="text-[10px] uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 mt-1.5 truncate">Total Task</p>
                 </div>
               </div>
-              <span class="w-5 h-2 rounded-full bg-blue-100 shrink-0"></span>
+              <span class="w-5 h-2 rounded-full bg-blue-100 dark:bg-blue-950 shrink-0"></span>
             </div>
 
-            <div class="p-4 flex items-center justify-between gap-2 hover:bg-slate-50/80 transition">
+            <div class="p-4 flex items-center justify-between gap-2 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
               <div class="flex items-stretch gap-3 min-w-0">
-                <span class="w-1 rounded-full bg-emerald-600 shrink-0"></span>
+                <span class="w-1 rounded-full bg-emerald-600 dark:bg-emerald-500 shrink-0"></span>
                 <div class="min-w-0">
-                  <p id="kpi-completed" class="text-xl sm:text-2xl font-extrabold font-mono-num text-emerald-700 tracking-tight leading-none">--</p>
-                  <p class="text-[10px] uppercase tracking-wider font-bold text-slate-500 mt-1.5 truncate">Task Completed</p>
+                  <p id="kpi-completed" class="text-xl sm:text-2xl font-extrabold font-mono-num text-emerald-700 dark:text-emerald-400 tracking-tight leading-none">--</p>
+                  <p class="text-[10px] uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 mt-1.5 truncate">Task Completed</p>
                 </div>
               </div>
-              <span class="w-5 h-2 rounded-full bg-emerald-100 shrink-0"></span>
+              <span class="w-5 h-2 rounded-full bg-emerald-100 dark:bg-emerald-950 shrink-0"></span>
             </div>
 
-            <div class="p-4 flex items-center justify-between gap-2 hover:bg-slate-50/80 transition">
+            <div class="p-4 flex items-center justify-between gap-2 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
               <div class="flex items-stretch gap-3 min-w-0">
-                <span class="w-1 rounded-full bg-rose-600 shrink-0"></span>
+                <span class="w-1 rounded-full bg-rose-600 dark:bg-rose-500 shrink-0"></span>
                 <div class="min-w-0">
-                  <p id="kpi-pending" class="text-xl sm:text-2xl font-extrabold font-mono-num text-slate-900 tracking-tight leading-none">--</p>
-                  <p class="text-[10px] uppercase tracking-wider font-bold text-slate-500 mt-1.5 truncate">Task Pending</p>
+                  <p id="kpi-pending" class="text-xl sm:text-2xl font-extrabold font-mono-num text-slate-900 dark:text-white tracking-tight leading-none">--</p>
+                  <p class="text-[10px] uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 mt-1.5 truncate">Task Pending</p>
                 </div>
               </div>
-              <span class="w-5 h-2 rounded-full bg-rose-100 shrink-0"></span>
+              <span class="w-5 h-2 rounded-full bg-rose-100 dark:bg-rose-950 shrink-0"></span>
             </div>
 
-            <div class="p-4 flex items-center justify-between gap-2 hover:bg-slate-50/80 transition">
+            <div class="p-4 flex items-center justify-between gap-2 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
               <div class="flex items-stretch gap-3 min-w-0">
-                <span class="w-1 rounded-full bg-sky-600 shrink-0"></span>
+                <span class="w-1 rounded-full bg-sky-600 dark:bg-sky-400 shrink-0"></span>
                 <div class="min-w-0">
-                  <p id="kpi-login" class="text-xl sm:text-2xl font-extrabold font-mono-num text-blue-800 tracking-tight leading-none">--</p>
-                  <p class="text-[10px] uppercase tracking-wider font-bold text-slate-500 mt-1.5 truncate">App Login</p>
+                  <p id="kpi-login" class="text-xl sm:text-2xl font-extrabold font-mono-num text-blue-800 dark:text-sky-300 tracking-tight leading-none">--</p>
+                  <p class="text-[10px] uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 mt-1.5 truncate">App Login</p>
                 </div>
               </div>
-              <span class="w-5 h-2 rounded-full bg-sky-100 shrink-0"></span>
+              <span class="w-5 h-2 rounded-full bg-sky-100 dark:bg-sky-950 shrink-0"></span>
             </div>
 
-            <div class="p-4 flex items-center justify-between gap-2 hover:bg-slate-50/80 transition">
+            <div class="p-4 flex items-center justify-between gap-2 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
               <div class="flex items-stretch gap-3 min-w-0">
-                <span class="w-1 rounded-full bg-teal-600 shrink-0"></span>
+                <span class="w-1 rounded-full bg-teal-600 dark:bg-teal-400 shrink-0"></span>
                 <div class="min-w-0">
-                  <p id="kpi-percent" class="text-xl sm:text-2xl font-extrabold font-mono-num text-teal-700 tracking-tight leading-none">--</p>
-                  <p class="text-[10px] uppercase tracking-wider font-bold text-slate-500 mt-1.5 truncate">App Login Done %</p>
+                  <p id="kpi-percent" class="text-xl sm:text-2xl font-extrabold font-mono-num text-teal-700 dark:text-teal-400 tracking-tight leading-none">--</p>
+                  <p class="text-[10px] uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 mt-1.5 truncate">App Login Done %</p>
                 </div>
               </div>
-              <span class="w-5 h-2 rounded-full bg-teal-100 shrink-0"></span>
+              <span class="w-5 h-2 rounded-full bg-teal-100 dark:bg-teal-950 shrink-0"></span>
             </div>
 
-            <div class="p-4 flex items-center justify-between gap-2 hover:bg-slate-50/80 transition col-span-2 sm:col-span-1">
+            <div class="p-4 flex items-center justify-between gap-2 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition col-span-2 sm:col-span-1">
               <div class="flex items-stretch gap-3 min-w-0">
-                <span class="w-1 rounded-full bg-amber-500 shrink-0"></span>
+                <span class="w-1 rounded-full bg-amber-500 dark:bg-amber-400 shrink-0"></span>
                 <div class="min-w-0">
-                  <p id="kpi-task-percent" class="text-xl sm:text-2xl font-extrabold font-mono-num text-amber-700 tracking-tight leading-none">--</p>
-                  <p class="text-[10px] uppercase tracking-wider font-bold text-slate-500 mt-1.5 truncate">Task Completed %</p>
+                  <p id="kpi-task-percent" class="text-xl sm:text-2xl font-extrabold font-mono-num text-amber-700 dark:text-amber-400 tracking-tight leading-none">--</p>
+                  <p class="text-[10px] uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 mt-1.5 truncate">Task Completed %</p>
                 </div>
               </div>
-              <span class="w-5 h-2 rounded-full bg-amber-100 shrink-0"></span>
+              <span class="w-5 h-2 rounded-full bg-amber-100 dark:bg-amber-950 shrink-0"></span>
             </div>
           </div>
         </section>
@@ -312,16 +363,16 @@
           <div class="corp-card p-5 rounded-2xl flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <div>
-                <h3 class="text-sm font-bold text-slate-900">Service Distribution</h3>
-                <p class="text-[11px] text-slate-500">Avg project Task Done % by service</p>
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Service Distribution</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Avg project Task Done % by service</p>
               </div>
-              <span class="text-[10px] font-mono-num font-bold px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 border border-blue-200">AVG DONE %</span>
+              <span class="text-[10px] font-mono-num font-bold px-2.5 py-1 rounded-md bg-blue-50 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800">AVG DONE %</span>
             </div>
             <div class="relative h-52 mt-3 flex items-center justify-center">
               <canvas id="serviceChart"></canvas>
               <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center pr-20 sm:pr-24">
-                <span id="donutCenterPct" class="text-lg font-extrabold font-mono-num text-slate-900 leading-none">0%</span>
-                <span class="text-[11px] font-semibold text-slate-500 mt-1">Avg</span>
+                <span id="donutCenterPct" class="text-lg font-extrabold font-mono-num text-slate-900 dark:text-white leading-none">0%</span>
+                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-1">Avg</span>
               </div>
             </div>
           </div>
@@ -329,10 +380,10 @@
           <div class="corp-card p-5 rounded-2xl lg:col-span-2 flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <div>
-                <h3 class="text-sm font-bold text-slate-900">Project Manager Performance</h3>
-                <p class="text-[11px] text-slate-500">Average Task Done % across each PM's projects</p>
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Project Manager Performance</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Average Task Done % across each PM's projects</p>
               </div>
-              <span class="text-[10px] font-mono-num font-bold px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 border border-blue-200">AVG PROJECT %</span>
+              <span class="text-[10px] font-mono-num font-bold px-2.5 py-1 rounded-md bg-blue-50 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800">AVG PROJECT %</span>
             </div>
             <div class="h-52 mt-3">
               <canvas id="pmChart"></canvas>
@@ -344,10 +395,10 @@
         <section class="corp-card p-5 rounded-2xl space-y-3.5">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="text-sm font-bold text-slate-900">Manager Completion Leaderboard</h3>
-              <p class="text-[11px] text-slate-500">Average project Task Done % & pending tasks • <span id="leaderboardTotalProjects" class="text-blue-800 font-mono-num font-bold">0 Projects</span></p>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Manager Completion Leaderboard</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Average project Task Done % & pending tasks • <span id="leaderboardTotalProjects" class="text-blue-800 dark:text-blue-300 font-mono-num font-bold">0 Projects</span></p>
             </div>
-            <button onclick="switchTab('exams')" class="text-xs font-semibold text-blue-800 hover:text-white bg-blue-50 hover:bg-blue-800 border border-blue-200 px-3 py-1.5 rounded-lg transition">
+            <button onclick="switchTab('exams')" class="text-xs font-semibold text-blue-800 dark:text-blue-300 hover:text-white bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-800 dark:hover:bg-blue-700 border border-blue-200 dark:border-blue-800 px-3 py-1.5 rounded-lg transition">
               Open Full Table →
             </button>
           </div>
@@ -360,36 +411,36 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div>
-            <h2 id="dataViewTitle" class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-tight">All Exam Data</h2>
-            <p id="dataViewSubtitle" class="text-xs text-slate-500">Click any project row to view RM-Wise & Vendor-Wise pendency across TS / MD / ES phases</p>
+            <h2 id="dataViewTitle" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">All Exam Data</h2>
+            <p id="dataViewSubtitle" class="text-xs text-slate-500 dark:text-slate-400">Click any project row to view RM-Wise & Vendor-Wise pendency across TS / MD / ES phases</p>
           </div>
         </div>
 
         <!-- COMPACT 6-BOX HORIZONTAL SUMMARY STRIP -->
         <section id="periodSummaryStrip" class="hidden period-strip shrink-0">
           <div class="corp-card px-3 py-2 rounded-xl flex items-center justify-between">
-            <span class="text-[10px] uppercase text-slate-500 font-bold">Centers</span>
-            <span id="sub-centers" class="text-xs sm:text-sm font-extrabold font-mono-num text-slate-900">0</span>
+            <span class="text-[10px] uppercase text-slate-500 dark:text-slate-400 font-bold">Centers</span>
+            <span id="sub-centers" class="text-xs sm:text-sm font-extrabold font-mono-num text-slate-900 dark:text-white">0</span>
           </div>
           <div class="corp-card px-3 py-2 rounded-xl flex items-center justify-between">
-            <span class="text-[10px] uppercase text-slate-500 font-bold">Total</span>
-            <span id="sub-total" class="text-xs sm:text-sm font-extrabold font-mono-num text-blue-800">0</span>
+            <span class="text-[10px] uppercase text-slate-500 dark:text-slate-400 font-bold">Total</span>
+            <span id="sub-total" class="text-xs sm:text-sm font-extrabold font-mono-num text-blue-800 dark:text-blue-300">0</span>
           </div>
           <div class="corp-card px-3 py-2 rounded-xl flex items-center justify-between">
-            <span class="text-[10px] uppercase text-slate-500 font-bold">Done</span>
-            <span id="sub-completed" class="text-xs sm:text-sm font-extrabold font-mono-num text-emerald-700">0</span>
+            <span class="text-[10px] uppercase text-slate-500 dark:text-slate-400 font-bold">Done</span>
+            <span id="sub-completed" class="text-xs sm:text-sm font-extrabold font-mono-num text-emerald-700 dark:text-emerald-400">0</span>
           </div>
           <div class="corp-card px-3 py-2 rounded-xl flex items-center justify-between">
-            <span class="text-[10px] uppercase text-slate-500 font-bold">Pending</span>
-            <span id="sub-pending" class="text-xs sm:text-sm font-extrabold font-mono-num text-rose-700">0</span>
+            <span class="text-[10px] uppercase text-slate-500 dark:text-slate-400 font-bold">Pending</span>
+            <span id="sub-pending" class="text-xs sm:text-sm font-extrabold font-mono-num text-rose-700 dark:text-rose-400">0</span>
           </div>
           <div class="corp-card px-3 py-2 rounded-xl flex items-center justify-between">
-            <span class="text-[10px] uppercase text-slate-500 font-bold">Login %</span>
-            <span id="sub-login-pct" class="text-xs sm:text-sm font-extrabold font-mono-num text-sky-700">0%</span>
+            <span class="text-[10px] uppercase text-slate-500 dark:text-slate-400 font-bold">Login %</span>
+            <span id="sub-login-pct" class="text-xs sm:text-sm font-extrabold font-mono-num text-sky-700 dark:text-sky-400">0%</span>
           </div>
           <div class="corp-card px-3 py-2 rounded-xl flex items-center justify-between">
-            <span class="text-[10px] uppercase text-slate-500 font-bold">Task %</span>
-            <span id="sub-task-pct" class="text-xs sm:text-sm font-extrabold font-mono-num text-amber-700">0%</span>
+            <span class="text-[10px] uppercase text-slate-500 dark:text-slate-400 font-bold">Task %</span>
+            <span id="sub-task-pct" class="text-xs sm:text-sm font-extrabold font-mono-num text-amber-700 dark:text-amber-400">0%</span>
           </div>
         </section>
 
@@ -402,7 +453,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
               </svg>
               <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Search exam..."
-                class="pro-select w-full pl-8 pr-2.5 py-1.5 text-xs rounded-xl placeholder-slate-400" />
+                class="pro-select w-full pl-8 pr-2.5 py-1.5 text-xs rounded-xl placeholder-slate-400 dark:placeholder-slate-500" />
             </div>
 
             <select id="yearFilter" onchange="applyFilters()" class="pro-select hidden px-2.5 py-1.5 text-xs font-medium rounded-xl cursor-pointer shrink-0">
@@ -430,7 +481,7 @@
               <option value="">Service: All</option>
             </select>
 
-            <button id="resetFiltersBtn" onclick="resetAllFilters()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition shrink-0">
+            <button id="resetFiltersBtn" onclick="resetAllFilters()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 dark:hover:bg-rose-900/60 border border-rose-200 dark:border-rose-800 transition shrink-0">
               <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
               </svg>
@@ -439,13 +490,13 @@
           </div>
 
           <div class="flex items-center gap-2 shrink-0 ml-auto">
-            <div class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 flex items-center gap-1.5 shrink-0">
-              <span class="w-1.5 h-1.5 rounded-full bg-blue-700"></span>
-              <span id="rowCount" class="text-xs font-mono-num font-bold text-slate-900">0</span>
-              <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Rows</span>
+            <div class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-700 dark:bg-blue-400"></span>
+              <span id="rowCount" class="text-xs font-mono-num font-bold text-slate-900 dark:text-white">0</span>
+              <span class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Rows</span>
             </div>
 
-            <div class="bg-slate-100 p-0.5 rounded-xl border border-slate-200 flex items-center shrink-0">
+            <div class="bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center shrink-0">
               <button onclick="setViewMode('table')" id="btn-table" class="flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg transition">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
@@ -467,8 +518,8 @@
         <section class="corp-card rounded-2xl flex-1 min-h-0 flex flex-col overflow-hidden">
           <div id="tableWrapper" class="flex-1 overflow-y-auto overflow-x-hidden">
             <table class="w-full table-fixed border-collapse">
-              <thead id="tableHead" class="sticky top-0 z-10 bg-slate-100 shadow-sm"></thead>
-              <tbody id="tableBody" class="divide-y divide-slate-200 text-xs"></tbody>
+              <thead id="tableHead" class="sticky top-0 z-10 bg-slate-100 dark:bg-slate-800 shadow-sm"></thead>
+              <tbody id="tableBody" class="divide-y divide-slate-200 dark:divide-slate-800 text-xs"></tbody>
             </table>
           </div>
 
@@ -481,42 +532,42 @@
   </div>
 
   <!-- SLIDE-OVER PROJECT PHASE BREAKDOWN (RM-WISE + VENDOR-WISE) & REMARKS DRAWER -->
-  <div id="detailDrawer" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-50 hidden justify-end" onclick="closeDrawer(event)">
-    <div class="w-full max-w-5xl bg-white border-l border-slate-200 h-full p-5 sm:p-6 flex flex-col justify-between overflow-y-auto shadow-2xl" onclick="event.stopPropagation()">
+  <div id="detailDrawer" class="fixed inset-0 bg-slate-900/45 dark:bg-black/65 backdrop-blur-xs z-50 hidden justify-end" onclick="closeDrawer(event)">
+    <div class="w-full max-w-5xl bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 h-full p-5 sm:p-6 flex flex-col justify-between overflow-y-auto shadow-2xl" onclick="event.stopPropagation()">
       <div class="space-y-5">
         <!-- Drawer Top Header -->
-        <div class="flex items-start justify-between border-b border-slate-200 pb-4 gap-3">
+        <div class="flex items-start justify-between border-b border-slate-200 dark:border-slate-800 pb-4 gap-3">
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <span id="drawerService" class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-blue-50 text-blue-800 border border-blue-200">SERVICE</span>
-              <span id="drawerPhaseBadge" class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 hidden">MULTI-SHEET LINKED</span>
+              <span id="drawerService" class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-blue-50 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800">SERVICE</span>
+              <span id="drawerPhaseBadge" class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hidden">MULTI-SHEET LINKED</span>
             </div>
-            <h2 id="drawerTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-2">Exam Name</h2>
-            <p class="text-xs text-slate-500 mt-1">
-              <span id="drawerDate">Date</span> • PM: <strong id="drawerPM" class="text-slate-800">--</strong>
+            <h2 id="drawerTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-2">Exam Name</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <span id="drawerDate">Date</span> • PM: <strong id="drawerPM" class="text-slate-800 dark:text-slate-200">--</strong>
             </p>
           </div>
-          <button onclick="closeDrawer()" class="text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 w-8 h-8 rounded-lg flex items-center justify-center font-bold transition shrink-0">✕</button>
+          <button onclick="closeDrawer()" class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 w-8 h-8 rounded-lg flex items-center justify-center font-bold transition shrink-0">✕</button>
         </div>
 
         <!-- PHASE & VENDOR / RM BREAKDOWN SECTION -->
         <div id="phaseBreakdownSection" class="space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <!-- Entity View Switcher: RM-Wise vs Vendor-Wise -->
-            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+            <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
               <button onclick="setBreakdownEntity('RM')" id="btnEntityRM"
                 class="px-3 py-1 rounded-lg text-xs font-bold transition bg-[#1e3a8a] text-white shadow-2xs">
                 RM-Wise
               </button>
               <button onclick="setBreakdownEntity('VENDOR')" id="btnEntityVendor"
-                class="px-3 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+                class="px-3 py-1 rounded-lg text-xs font-bold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
                 Vendor-Wise Pendency
               </button>
             </div>
 
             <!-- Phase Toggle Buttons + Excel Export -->
             <div class="flex flex-wrap items-center gap-2">
-              <div id="phaseToggleGroup" class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200"></div>
+              <div id="phaseToggleGroup" class="flex flex-wrap items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700"></div>
 
               <button id="exportBreakdownExcelBtn" onclick="exportBreakdownExcel()"
                 class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-[#1e3a8a] hover:bg-[#172554] transition shadow-2xs">
@@ -532,48 +583,48 @@
           <div id="phaseSummaryCards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
 
           <!-- Simple Clean Table -->
-          <div id="phaseRmTableContainer" class="border border-slate-200 rounded-xl overflow-hidden bg-white"></div>
+          <div id="phaseRmTableContainer" class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-white dark:bg-slate-900"></div>
         </div>
 
         <!-- FALLBACK COMPILED SUMMARY (IF PROJECT NOT YET IN SECOND SHEET) -->
         <div id="compiledFallbackSection" class="hidden space-y-3">
-          <div class="bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5 text-xs text-amber-800 font-medium">
+          <div class="bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 rounded-xl px-3.5 py-2.5 text-xs text-amber-800 dark:text-amber-300 font-medium">
             Detailed Training (TS) / Mock (MD) / Exam Day (ES) feed is not yet archived for this project. Showing compiled master metrics:
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-              <p class="text-[11px] text-slate-500 font-medium">Centers</p>
-              <p id="drawerCenters" class="text-lg font-bold font-mono-num text-slate-900 mt-0.5">--</p>
+            <div class="bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Centers</p>
+              <p id="drawerCenters" class="text-lg font-bold font-mono-num text-slate-900 dark:text-white mt-0.5">--</p>
             </div>
-            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-              <p class="text-[11px] text-slate-500 font-medium">Total Task</p>
-              <p id="drawerTotal" class="text-lg font-bold font-mono-num text-slate-900 mt-0.5">--</p>
+            <div class="bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Total Task</p>
+              <p id="drawerTotal" class="text-lg font-bold font-mono-num text-slate-900 dark:text-white mt-0.5">--</p>
             </div>
-            <div class="bg-emerald-50/70 p-3 rounded-xl border border-emerald-200">
-              <p class="text-[11px] text-emerald-700 font-medium">Completed</p>
-              <p id="drawerCompleted" class="text-lg font-bold font-mono-num text-emerald-800 mt-0.5">--</p>
+            <div class="bg-emerald-50/70 dark:bg-emerald-950/50 p-3 rounded-xl border border-emerald-200 dark:border-emerald-800">
+              <p class="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">Completed</p>
+              <p id="drawerCompleted" class="text-lg font-bold font-mono-num text-emerald-800 dark:text-emerald-300 mt-0.5">--</p>
             </div>
-            <div class="bg-rose-50/70 p-3 rounded-xl border border-rose-200">
-              <p class="text-[11px] text-rose-700 font-medium">Pending</p>
-              <p id="drawerPending" class="text-lg font-bold font-mono-num text-rose-800 mt-0.5">--</p>
+            <div class="bg-rose-50/70 dark:bg-rose-950/50 p-3 rounded-xl border border-rose-200 dark:border-rose-800">
+              <p class="text-[11px] text-rose-700 dark:text-rose-400 font-medium">Pending</p>
+              <p id="drawerPending" class="text-lg font-bold font-mono-num text-rose-800 dark:text-rose-300 mt-0.5">--</p>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-3">
-            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
               <div class="flex justify-between text-xs mb-1">
-                <span class="text-slate-600 font-medium">App Login (<span id="drawerLogin">0</span>)</span>
-                <span id="drawerLoginPct" class="font-mono-num font-bold text-blue-700">0%</span>
+                <span class="text-slate-600 dark:text-slate-300 font-medium">App Login (<span id="drawerLogin">0</span>)</span>
+                <span id="drawerLoginPct" class="font-mono-num font-bold text-blue-700 dark:text-blue-400">0%</span>
               </div>
-              <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+              <div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
                 <div id="drawerLoginBar" class="bg-blue-600 h-full rounded-full" style="width: 0%"></div>
               </div>
             </div>
-            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
               <div class="flex justify-between text-xs mb-1">
-                <span class="text-slate-600 font-medium">Task Completed</span>
-                <span id="drawerTaskPct" class="font-mono-num font-bold text-emerald-700">0%</span>
+                <span class="text-slate-600 dark:text-slate-300 font-medium">Task Completed</span>
+                <span id="drawerTaskPct" class="font-mono-num font-bold text-emerald-700 dark:text-emerald-400">0%</span>
               </div>
-              <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+              <div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
                 <div id="drawerTaskBar" class="bg-emerald-600 h-full rounded-full" style="width: 0%"></div>
               </div>
             </div>
@@ -581,20 +632,20 @@
         </div>
 
         <!-- LIVE REMARKS EDITOR -->
-        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2.5">
+        <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2.5">
           <div class="flex items-center justify-between">
-            <label class="text-xs font-bold uppercase tracking-wider text-slate-700">Operations Remarks (Master Sheet)</label>
-            <span id="remarkStatus" class="text-[11px] font-semibold text-emerald-700 hidden">Saved to Sheet ✓</span>
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Operations Remarks (Master Sheet)</label>
+            <span id="remarkStatus" class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 hidden">Saved to Sheet ✓</span>
           </div>
           <textarea id="drawerRemarkInput" rows="2" placeholder="Write remarks or status notes for this exam..."
-            class="w-full p-3 text-sm bg-white border border-slate-300 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-700"></textarea>
+            class="w-full p-3 text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-700 dark:focus:border-blue-500"></textarea>
           <button id="saveRemarkBtn" onclick="saveRemark()" class="w-full bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-bold py-2.5 rounded-xl transition shadow-sm">
             Save Remark to Master Sheet
           </button>
         </div>
       </div>
 
-      <button onclick="closeDrawer()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold py-2.5 rounded-xl transition mt-5">
+      <button onclick="closeDrawer()" class="w-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm font-semibold py-2.5 rounded-xl transition mt-5">
         Close Inspector
       </button>
     </div>
@@ -625,6 +676,34 @@
 
     const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    function isDarkMode() {
+      return document.documentElement.classList.contains("dark");
+    }
+
+    function syncThemeButtonUI() {
+      const dark = isDarkMode();
+      const labelEl = document.getElementById("themeLabel");
+      const iconEl = document.getElementById("themeIcon");
+      if (labelEl) labelEl.textContent = dark ? "Light Mode" : "Dark Mode";
+      if (iconEl) {
+        iconEl.innerHTML = dark
+          ? `<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>`
+          : `<path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>`;
+      }
+    }
+
+    function toggleTheme() {
+      const nextDark = !isDarkMode();
+      document.documentElement.classList.toggle("dark", nextDark);
+      localStorage.setItem("opsview_theme", nextDark ? "dark" : "light");
+      syncThemeButtonUI();
+      if (currentTab === "dashboard" && allExams.length > 0) {
+        updateCharts(allExams);
+      }
+    }
+
+    syncThemeButtonUI();
 
     if (sessionStorage.getItem("opsview_auth") === "true") showPortal();
 
@@ -666,6 +745,7 @@
     function showPortal() {
       document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("portalApp").classList.remove("hidden");
+      syncThemeButtonUI();
       setViewMode(viewMode);
       fetchData(false);
       startAutoSync();
@@ -820,17 +900,14 @@
     }
 
     function getStatusColor(pctNum) {
-      if (pctNum >= 95) return { text: 'text-emerald-700', bar: 'bg-emerald-600' };
-      if (pctNum >= 75) return { text: 'text-amber-700', bar: 'bg-amber-500' };
-      return { text: 'text-rose-700', bar: 'bg-rose-600' };
+      if (pctNum >= 95) return { text: 'text-emerald-700 dark:text-emerald-400', bar: 'bg-emerald-600' };
+      if (pctNum >= 75) return { text: 'text-amber-700 dark:text-amber-400', bar: 'bg-amber-500' };
+      return { text: 'text-rose-700 dark:text-rose-400', bar: 'bg-rose-600' };
     }
 
     async function fetchData(silent = false) {
       if (isSyncing) return;
       isSyncing = true;
-
-      const syncIcon = document.getElementById('syncIcon');
-      if (syncIcon) syncIcon.classList.add('animate-spin');
 
       if (isFirstLoad && !silent) {
         document.getElementById('loadingState').classList.remove('hidden');
@@ -953,14 +1030,13 @@
         console.error(err);
       } finally {
         isSyncing = false;
-        if (syncIcon) syncIcon.classList.remove('animate-spin');
       }
     }
 
     function setViewMode(mode) {
       viewMode = mode;
       const activeCls = "flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg bg-[#1e3a8a] text-white shadow-xs transition";
-      const idleCls = "flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition";
+      const idleCls = "flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
 
       document.getElementById('btn-table').className = mode === 'table' ? activeCls : idleCls;
       document.getElementById('btn-cards').className = mode === 'cards' ? activeCls : idleCls;
@@ -1043,9 +1119,9 @@
 
       const servicesList = ['CSO', 'Biometric', 'Frisking'];
       const pulseConfig = {
-        'CSO': { accent: 'text-blue-800', bar: 'bg-blue-700', badge: 'bg-blue-50 text-blue-800 border-blue-200' },
-        'Biometric': { accent: 'text-amber-700', bar: 'bg-amber-500', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
-        'Frisking': { accent: 'text-emerald-700', bar: 'bg-emerald-600', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' }
+        'CSO': { accent: 'text-blue-800 dark:text-blue-300', bar: 'bg-blue-700', badge: 'bg-blue-50 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border-blue-200 dark:border-blue-800' },
+        'Biometric': { accent: 'text-amber-700 dark:text-amber-400', bar: 'bg-amber-500', badge: 'bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800' },
+        'Frisking': { accent: 'text-emerald-700 dark:text-emerald-400', bar: 'bg-emerald-600', badge: 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' }
       };
 
       document.getElementById('servicePulseGrid').innerHTML = servicesList.map(srv => {
@@ -1070,22 +1146,22 @@
           <div class="grid grid-cols-4 gap-2 text-center pt-0.5">
             <div>
               <p class="text-[10px] uppercase text-slate-400 font-bold">Centers</p>
-              <p class="text-sm font-mono-num font-bold text-slate-900 mt-0.5">${centers.toLocaleString()}</p>
+              <p class="text-sm font-mono-num font-bold text-slate-900 dark:text-white mt-0.5">${centers.toLocaleString()}</p>
             </div>
             <div>
               <p class="text-[10px] uppercase text-slate-400 font-bold">Total Task</p>
-              <p class="text-sm font-mono-num font-bold text-slate-900 mt-0.5">${total.toLocaleString()}</p>
+              <p class="text-sm font-mono-num font-bold text-slate-900 dark:text-white mt-0.5">${total.toLocaleString()}</p>
             </div>
             <div>
               <p class="text-[10px] uppercase text-slate-400 font-bold">Completed</p>
-              <p class="text-sm font-mono-num font-bold text-emerald-700 mt-0.5">${done.toLocaleString()}</p>
+              <p class="text-sm font-mono-num font-bold text-emerald-700 dark:text-emerald-400 mt-0.5">${done.toLocaleString()}</p>
             </div>
             <div>
               <p class="text-[10px] uppercase text-slate-400 font-bold">Pending</p>
-              <p class="text-sm font-mono-num font-bold text-slate-900 mt-0.5">${pending.toLocaleString()}</p>
+              <p class="text-sm font-mono-num font-bold text-slate-900 dark:text-white mt-0.5">${pending.toLocaleString()}</p>
             </div>
           </div>
-          <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+          <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
             <div class="${cfg.bar} h-full rounded-full transition-all duration-500" style="width: ${avgPct}%"></div>
           </div>
         </div>`;
@@ -1120,20 +1196,20 @@
         const avgPct = m.projectCount > 0 ? Math.min(100, m.pctSum / m.projectCount) : 0;
         const col = getStatusColor(avgPct);
         return `
-        <div onclick="openFilteredByPM('${m.name.replace(/'/g, "\\'")}')" class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-blue-500/50 p-3.5 rounded-xl cursor-pointer transition space-y-2 shadow-2xs">
+        <div onclick="openFilteredByPM('${m.name.replace(/'/g, "\\'")}')" class="bg-slate-50 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-500/50 p-3.5 rounded-xl cursor-pointer transition space-y-2 shadow-2xs">
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <p class="text-xs font-bold text-slate-900 truncate">${m.name}</p>
-              <p class="text-[11px] text-slate-500">${m.projectCount} ${m.projectCount === 1 ? 'Project' : 'Projects'} • <span class="text-rose-700 font-mono-num font-semibold">${m.pending.toLocaleString()}</span> pending</p>
+              <p class="text-xs font-bold text-slate-900 dark:text-white truncate">${m.name}</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">${m.projectCount} ${m.projectCount === 1 ? 'Project' : 'Projects'} • <span class="text-rose-700 dark:text-rose-400 font-mono-num font-semibold">${m.pending.toLocaleString()}</span> pending</p>
             </div>
             <span class="text-xs font-mono-num font-extrabold ${col.text} shrink-0">${avgPct.toFixed(1)}%</span>
           </div>
-          <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+          <div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
             <div class="${col.bar} h-full rounded-full" style="width: ${avgPct}%"></div>
           </div>
-          <div class="flex justify-between text-[11px] font-mono-num text-slate-500">
-            <span>Done: <strong class="text-emerald-700">${m.done.toLocaleString()}</strong></span>
-            <span>Total: <strong class="text-slate-800">${m.total.toLocaleString()}</strong></span>
+          <div class="flex justify-between text-[11px] font-mono-num text-slate-500 dark:text-slate-400">
+            <span>Done: <strong class="text-emerald-700 dark:text-emerald-400">${m.done.toLocaleString()}</strong></span>
+            <span>Total: <strong class="text-slate-800 dark:text-slate-200">${m.total.toLocaleString()}</strong></span>
           </div>
         </div>`;
       }).join('');
@@ -1245,6 +1321,13 @@
     }
 
     function updateCharts(rows) {
+      const dark = isDarkMode();
+      const legendColor = dark ? '#cbd5e1' : '#334155';
+      const xTickColor = dark ? '#94a3b8' : '#475569';
+      const yTickColor = dark ? '#94a3b8' : '#64748b';
+      const gridColor = dark ? '#1e293b' : '#e2e8f0';
+      const donutBorder = dark ? '#111827' : '#ffffff';
+
       const srvAgg = {};
       let overallPctSum = 0;
       rows.forEach(r => {
@@ -1261,7 +1344,7 @@
       if (centerEl) centerEl.textContent = overallAvg;
 
       const serviceColorMap = {
-        'CSO': '#1e3a8a',
+        'CSO': dark ? '#3b82f6' : '#1e3a8a',
         'Biometric': '#f59e0b',
         'Frisking': '#10b981'
       };
@@ -1282,7 +1365,7 @@
             data: srvAvgValues,
             backgroundColor: srvColors,
             hoverOffset: 6,
-            borderColor: '#ffffff',
+            borderColor: donutBorder,
             borderWidth: 3
           }]
         },
@@ -1302,7 +1385,7 @@
             },
             legend: {
               position: 'right',
-              labels: { color: '#334155', font: { size: 12, weight: '600' }, padding: 14, usePointStyle: true, pointStyle: 'circle' }
+              labels: { color: legendColor, font: { size: 12, weight: '600' }, padding: 14, usePointStyle: true, pointStyle: 'circle' }
             }
           }
         }
@@ -1359,18 +1442,18 @@
           animation: false,
           scales: {
             x: {
-              ticks: { color: '#475569', font: { size: 10, weight: '500' } },
+              ticks: { color: xTickColor, font: { size: 10, weight: '500' } },
               grid: { display: false }
             },
             y: {
               beginAtZero: true,
               max: 100,
               ticks: {
-                color: '#64748b',
+                color: yTickColor,
                 font: { size: 10 },
                 callback: function(value) { return value + '%'; }
               },
-              grid: { color: '#e2e8f0' }
+              grid: { color: gridColor }
             }
           },
           plugins: {
@@ -1384,7 +1467,7 @@
               }
             },
             legend: {
-              labels: { color: '#334155', font: { size: 11, weight: '600' }, usePointStyle: true, pointStyle: 'circle' }
+              labels: { color: legendColor, font: { size: 11, weight: '600' }, usePointStyle: true, pointStyle: 'circle' }
             }
           }
         }
@@ -1392,15 +1475,15 @@
     }
 
     function getServicePill(srv) {
-      if (srv === 'CSO') return 'bg-blue-50 text-blue-800 border-blue-200';
-      if (srv === 'Biometric') return 'bg-amber-50 text-amber-800 border-amber-200';
-      if (srv === 'Frisking') return 'bg-emerald-50 text-emerald-800 border-emerald-200';
-      return 'bg-slate-100 text-slate-700 border-slate-200';
+      if (srv === 'CSO') return 'bg-blue-50 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border-blue-200 dark:border-blue-800';
+      if (srv === 'Biometric') return 'bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800';
+      if (srv === 'Frisking') return 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800';
+      return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
     }
 
     function renderExamTable(rows, customEmptyText = "No matching operations found for selected filter.") {
       document.getElementById('tableHead').innerHTML = `
-        <tr class="bg-slate-100 text-slate-700 text-[10px] font-bold uppercase tracking-wider border-b border-slate-200 leading-snug">
+        <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px] font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-700 leading-snug">
           <th class="w-[4%] py-3 px-1 text-center">S.NO</th>
           <th class="w-[13%] py-3 px-2 text-center">Exam name</th>
           <th class="w-[9.5%] py-3 px-1.5 text-center">DATE</th>
@@ -1418,7 +1501,7 @@
 
       const tbody = document.getElementById('tableBody');
       if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="13" class="py-12 text-center text-slate-500 font-medium">${customEmptyText}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="13" class="py-12 text-center text-slate-500 dark:text-slate-400 font-medium">${customEmptyText}</td></tr>`;
         return;
       }
 
@@ -1429,41 +1512,41 @@
         const tCol = getStatusColor(tPct);
 
         const remarkDisplay = r.remarks
-          ? `<span class="text-[11px] text-slate-800 font-medium truncate" title="${r.remarks}">${r.remarks}</span>`
-          : `<span class="text-[10px] text-blue-700 font-semibold truncate">+ Remark</span>`;
+          ? `<span class="text-[11px] text-slate-800 dark:text-slate-200 font-medium truncate" title="${r.remarks}">${r.remarks}</span>`
+          : `<span class="text-[10px] text-blue-700 dark:text-blue-400 font-semibold truncate">+ Remark</span>`;
 
         const phaseDot = r.hasDetailFeed
           ? `<span title="RM & Vendor Breakdown Available" class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 ml-1 align-middle"></span>`
           : ``;
 
         return `
-        <tr onclick="openDrawer(${r.idx})" class="hover:bg-blue-50/40 cursor-pointer transition group">
-          <td class="py-3 px-1 text-center font-mono-num text-[11px] text-slate-400">${r.sno}</td>
-          <td class="py-3 px-2 text-center font-bold text-blue-900 group-hover:text-blue-700 transition text-[11px] leading-snug break-words" title="${r.examName}">${r.examName}${phaseDot}</td>
-          <td class="py-3 px-1.5 text-center text-[11px] text-slate-600 font-medium leading-tight break-words">${r.date}</td>
-          <td class="py-3 px-1.5 text-center text-[11px] text-slate-700 leading-tight break-words">${r.pm}</td>
+        <tr onclick="openDrawer(${r.idx})" class="hover:bg-blue-50/40 dark:hover:bg-slate-800/60 cursor-pointer transition group">
+          <td class="py-3 px-1 text-center font-mono-num text-[11px] text-slate-400 dark:text-slate-500">${r.sno}</td>
+          <td class="py-3 px-2 text-center font-bold text-blue-900 dark:text-blue-300 group-hover:text-blue-700 dark:group-hover:text-blue-200 transition text-[11px] leading-snug break-words" title="${r.examName}">${r.examName}${phaseDot}</td>
+          <td class="py-3 px-1.5 text-center text-[11px] text-slate-600 dark:text-slate-400 font-medium leading-tight break-words">${r.date}</td>
+          <td class="py-3 px-1.5 text-center text-[11px] text-slate-700 dark:text-slate-300 leading-tight break-words">${r.pm}</td>
           <td class="py-3 px-1 text-center">
             <span class="inline-block px-2 py-0.5 text-[10px] font-semibold rounded-md border ${getServicePill(r.service)}">${r.service}</span>
           </td>
-          <td class="py-3 px-1 text-center font-mono-num text-[11px] text-slate-700">${r.centers}</td>
-          <td class="py-3 px-1 text-center font-mono-num text-[11px] font-bold text-slate-900">${r.totalTask}</td>
-          <td class="py-3 px-1.5 text-center font-mono-num text-[11px] font-bold text-emerald-700">${r.completed}</td>
-          <td class="py-3 px-1.5 text-center font-mono-num text-[11px] font-bold text-rose-700">${r.pending}</td>
-          <td class="py-3 px-1 text-center font-mono-num text-[11px] font-bold text-blue-700">${r.appLogin}</td>
+          <td class="py-3 px-1 text-center font-mono-num text-[11px] text-slate-700 dark:text-slate-300">${r.centers}</td>
+          <td class="py-3 px-1 text-center font-mono-num text-[11px] font-bold text-slate-900 dark:text-white">${r.totalTask}</td>
+          <td class="py-3 px-1.5 text-center font-mono-num text-[11px] font-bold text-emerald-700 dark:text-emerald-400">${r.completed}</td>
+          <td class="py-3 px-1.5 text-center font-mono-num text-[11px] font-bold text-rose-700 dark:text-rose-400">${r.pending}</td>
+          <td class="py-3 px-1 text-center font-mono-num text-[11px] font-bold text-blue-700 dark:text-blue-400">${r.appLogin}</td>
           <td class="py-3 px-1.5 text-center">
             <div class="text-[11px] font-mono-num font-bold ${lCol.text} mb-1">${r.loginPct}</div>
-            <div class="w-full max-w-[64px] mx-auto bg-slate-200 h-1.5 rounded-full overflow-hidden">
+            <div class="w-full max-w-[64px] mx-auto bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
               <div class="${lCol.bar} h-full rounded-full" style="width: ${Math.min(100, lPct)}%"></div>
             </div>
           </td>
           <td class="py-3 px-1.5 text-center">
             <div class="text-[11px] font-mono-num font-bold ${tCol.text} mb-1">${r.taskPct}</div>
-            <div class="w-full max-w-[64px] mx-auto bg-slate-200 h-1.5 rounded-full overflow-hidden">
+            <div class="w-full max-w-[64px] mx-auto bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
               <div class="${tCol.bar} h-full rounded-full" style="width: ${Math.min(100, tPct)}%"></div>
             </div>
           </td>
           <td class="py-3 px-2 text-center">
-            <div class="flex items-center justify-center gap-1 bg-slate-50 border border-slate-200 group-hover:border-blue-400 px-2 py-1 rounded-lg">
+            <div class="flex items-center justify-center gap-1 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 group-hover:border-blue-400 px-2 py-1 rounded-lg">
               ${remarkDisplay}
             </div>
           </td>
@@ -1474,7 +1557,7 @@
     function renderExamCards(rows, customEmptyText = "No matching operations found.") {
       const container = document.getElementById('cardsWrapper');
       if (rows.length === 0) {
-        container.innerHTML = `<div class="col-span-full py-12 text-center text-slate-500 font-medium">${customEmptyText}</div>`;
+        container.innerHTML = `<div class="col-span-full py-12 text-center text-slate-500 dark:text-slate-400 font-medium">${customEmptyText}</div>`;
         return;
       }
 
@@ -1485,62 +1568,62 @@
         const tCol = getStatusColor(tPct);
 
         return `
-        <div onclick="openDrawer(${r.idx})" class="bg-white border border-slate-200 hover:border-blue-500/60 rounded-2xl p-4 cursor-pointer transition space-y-3.5 shadow-2xs">
+        <div onclick="openDrawer(${r.idx})" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 rounded-2xl p-4 cursor-pointer transition space-y-3.5 shadow-2xs">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <span class="text-[10px] font-mono-num text-slate-400">S.NO #${r.sno} • ${r.date}</span>
-              <h4 class="font-bold text-slate-900 text-sm mt-0.5 line-clamp-1">${r.examName}</h4>
+              <span class="text-[10px] font-mono-num text-slate-400 dark:text-slate-500">S.NO #${r.sno} • ${r.date}</span>
+              <h4 class="font-bold text-slate-900 dark:text-white text-sm mt-0.5 line-clamp-1">${r.examName}</h4>
             </div>
             <span class="px-2 py-0.5 text-[10px] font-bold rounded border ${getServicePill(r.service)} shrink-0">${r.service}</span>
           </div>
 
-          <div class="flex items-center justify-between text-xs text-slate-500 border-y border-slate-100 py-2">
-            <span>PM: <strong class="text-slate-800">${r.pm}</strong></span>
-            <span>Centers: <strong class="font-mono-num text-slate-900">${r.centers}</strong></span>
+          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 border-y border-slate-100 dark:border-slate-800 py-2">
+            <span>PM: <strong class="text-slate-800 dark:text-slate-200">${r.pm}</strong></span>
+            <span>Centers: <strong class="font-mono-num text-slate-900 dark:text-white">${r.centers}</strong></span>
           </div>
 
-          <div class="grid grid-cols-4 gap-1.5 text-center bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+          <div class="grid grid-cols-4 gap-1.5 text-center bg-slate-50 dark:bg-slate-800/70 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800">
             <div>
               <p class="text-[9px] text-slate-400 font-bold">TOTAL</p>
-              <p class="font-mono-num text-xs font-bold text-slate-900">${r.totalTask}</p>
+              <p class="font-mono-num text-xs font-bold text-slate-900 dark:text-white">${r.totalTask}</p>
             </div>
             <div>
               <p class="text-[9px] text-slate-400 font-bold">DONE</p>
-              <p class="font-mono-num text-xs font-bold text-emerald-700">${r.completed}</p>
+              <p class="font-mono-num text-xs font-bold text-emerald-700 dark:text-emerald-400">${r.completed}</p>
             </div>
             <div>
               <p class="text-[9px] text-slate-400 font-bold">PENDING</p>
-              <p class="font-mono-num text-xs font-bold text-rose-700">${r.pending}</p>
+              <p class="font-mono-num text-xs font-bold text-rose-700 dark:text-rose-400">${r.pending}</p>
             </div>
             <div>
               <p class="text-[9px] text-slate-400 font-bold">LOGIN</p>
-              <p class="font-mono-num text-xs font-bold text-blue-700">${r.appLogin}</p>
+              <p class="font-mono-num text-xs font-bold text-blue-700 dark:text-blue-400">${r.appLogin}</p>
             </div>
           </div>
 
           <div class="space-y-2">
             <div>
               <div class="flex justify-between text-[11px] mb-1">
-                <span class="text-slate-500">App Login Done %</span>
+                <span class="text-slate-500 dark:text-slate-400">App Login Done %</span>
                 <span class="font-mono-num font-bold ${lCol.text}">${r.loginPct}</span>
               </div>
-              <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+              <div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
                 <div class="${lCol.bar} h-full rounded-full" style="width: ${Math.min(100, lPct)}%"></div>
               </div>
             </div>
             <div>
               <div class="flex justify-between text-[11px] mb-1">
-                <span class="text-slate-500">Task Completed %</span>
+                <span class="text-slate-500 dark:text-slate-400">Task Completed %</span>
                 <span class="font-mono-num font-bold ${tCol.text}">${r.taskPct}</span>
               </div>
-              <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+              <div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
                 <div class="${tCol.bar} h-full rounded-full" style="width: ${Math.min(100, tPct)}%"></div>
               </div>
             </div>
           </div>
 
-          <div class="bg-slate-50 border border-slate-200 px-3 py-2 rounded-xl text-xs flex items-center justify-between">
-            <span class="${r.remarks ? 'text-slate-700 line-clamp-1' : 'text-blue-700 font-semibold'}">
+          <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 px-3 py-2 rounded-xl text-xs flex items-center justify-between">
+            <span class="${r.remarks ? 'text-slate-700 dark:text-slate-300 line-clamp-1' : 'text-blue-700 dark:text-blue-400 font-semibold'}">
               ${r.remarks ? r.remarks : '+ Add Remarks'}
             </span>
             <span class="text-[10px] text-slate-400">✎</span>
@@ -1559,7 +1642,7 @@
     function setBreakdownEntity(entity) {
       activeBreakdownEntity = entity;
       const activeBtnCls = "px-3 py-1 rounded-lg text-xs font-bold transition bg-[#1e3a8a] text-white shadow-2xs";
-      const idleBtnCls = "px-3 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900";
+      const idleBtnCls = "px-3 py-1 rounded-lg text-xs font-bold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
 
       document.getElementById('btnEntityRM').className = entity === 'RM' ? activeBtnCls : idleBtnCls;
       document.getElementById('btnEntityVendor').className = entity === 'VENDOR' ? activeBtnCls : idleBtnCls;
@@ -1771,7 +1854,7 @@
         const label = t === "ALL" ? `All (${activeDataset.length})` : getPhaseLabel(t);
         return `
           <button onclick="setPhaseFilter('${t}')"
-            class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${isActive ? 'bg-[#1e3a8a] text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'}">
+            class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${isActive ? 'bg-[#1e3a8a] text-white shadow-2xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'}">
             ${label}
           </button>`;
       }).join('');
@@ -1804,36 +1887,36 @@
       const taskPendingPctStr = sumTotal > 0 ? ((sumPending / sumTotal) * 100).toFixed(1) + '%' : '0.0%';
 
       document.getElementById('phaseSummaryCards').innerHTML = `
-        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <p class="text-[10px] uppercase font-bold text-slate-500">Centers</p>
-          <p class="text-base font-extrabold font-mono-num text-slate-900 mt-0.5">${sumCenters.toLocaleString()}</p>
+        <div class="bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+          <p class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Centers</p>
+          <p class="text-base font-extrabold font-mono-num text-slate-900 dark:text-white mt-0.5">${sumCenters.toLocaleString()}</p>
         </div>
-        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <p class="text-[10px] uppercase font-bold text-slate-500">Total Task</p>
-          <p class="text-base font-extrabold font-mono-num text-slate-900 mt-0.5">${sumTotal.toLocaleString()}</p>
+        <div class="bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+          <p class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Total Task</p>
+          <p class="text-base font-extrabold font-mono-num text-slate-900 dark:text-white mt-0.5">${sumTotal.toLocaleString()}</p>
         </div>
-        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <p class="text-[10px] uppercase font-bold text-slate-500">Completed (${taskCompletedPctStr})</p>
-          <p class="text-base font-extrabold font-mono-num text-slate-900 mt-0.5">${sumDone.toLocaleString()}</p>
+        <div class="bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+          <p class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Completed (${taskCompletedPctStr})</p>
+          <p class="text-base font-extrabold font-mono-num text-slate-900 dark:text-white mt-0.5">${sumDone.toLocaleString()}</p>
         </div>
-        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <p class="text-[10px] uppercase font-bold text-slate-500">Task Pending (${taskPendingPctStr})</p>
-          <p class="text-base font-extrabold font-mono-num text-slate-900 mt-0.5">${sumPending.toLocaleString()}</p>
+        <div class="bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+          <p class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Task Pending (${taskPendingPctStr})</p>
+          <p class="text-base font-extrabold font-mono-num text-slate-900 dark:text-white mt-0.5">${sumPending.toLocaleString()}</p>
         </div>
-        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <p class="text-[10px] uppercase font-bold text-slate-500">Center With 0 Task</p>
-          <p class="text-base font-extrabold font-mono-num text-slate-900 mt-0.5">${sumZeroTask.toLocaleString()}</p>
+        <div class="bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+          <p class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Center With 0 Task</p>
+          <p class="text-base font-extrabold font-mono-num text-slate-900 dark:text-white mt-0.5">${sumZeroTask.toLocaleString()}</p>
         </div>
-        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <p class="text-[10px] uppercase font-bold text-slate-500">App Login</p>
-          <p class="text-base font-extrabold font-mono-num text-slate-900 mt-0.5">${sumLoginDone.toLocaleString()}</p>
+        <div class="bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+          <p class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">App Login</p>
+          <p class="text-base font-extrabold font-mono-num text-slate-900 dark:text-white mt-0.5">${sumLoginDone.toLocaleString()}</p>
         </div>
       `;
 
       if (visibleRows.length === 0) {
         currentBreakdownExport = null;
         document.getElementById('phaseRmTableContainer').innerHTML = `
-          <div class="py-8 text-center text-xs text-slate-500 bg-slate-50">
+          <div class="py-8 text-center text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50">
             No records available for this selection.
           </div>`;
         return;
@@ -1902,7 +1985,7 @@
       document.getElementById('phaseRmTableContainer').innerHTML = `
         <div class="overflow-x-auto max-h-80">
           <table class="w-full text-left border-collapse text-xs">
-            <thead class="bg-[#0f172a] text-white text-[10px] uppercase font-bold tracking-wider sticky top-0 z-10">
+            <thead class="bg-[#0f172a] dark:bg-slate-800 text-white text-[10px] uppercase font-bold tracking-wider sticky top-0 z-10">
               <tr>
                 <th class="py-2.5 px-3">${entityHeader}</th>
                 <th class="py-2.5 px-2 text-center">TOTAL CENTER</th>
@@ -1917,7 +2000,7 @@
                 <th class="py-2.5 px-2.5 text-center">TASK COMPLETED %</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-200 bg-white text-slate-800">
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200">
               ${rowsToRender.map(item => {
                 const rowLoginPendPct = item.totalCenter > 0
                   ? ((item.appLoginPending / item.totalCenter) * 100).toFixed(1) + '%'
@@ -1931,23 +2014,23 @@
                 const rowTaskCompPct = rowTaskCompNum.toFixed(1) + '%';
 
                 return `
-                  <tr class="hover:bg-slate-50/80">
+                  <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50">
                     <td class="py-2.5 px-3">
-                      <div class="font-semibold text-slate-900">${item.name}</div>
-                      <div class="text-[10px] text-slate-500">${item.subText}</div>
+                      <div class="font-semibold text-slate-900 dark:text-white">${item.name}</div>
+                      <div class="text-[10px] text-slate-500 dark:text-slate-400">${item.subText}</div>
                     </td>
-                    <td class="py-2.5 px-2 text-center font-mono-num text-slate-800">${item.totalCenter.toLocaleString()}</td>
-                    <td class="py-2.5 px-2 text-center font-mono-num text-slate-800">${item.totalTask.toLocaleString()}</td>
-                    <td class="py-2.5 px-2 text-center font-mono-num text-slate-800">${item.taskCompleted.toLocaleString()}</td>
-                    <td class="py-2.5 px-2 text-center font-mono-num text-slate-800">${item.taskPending.toLocaleString()}</td>
-                    <td class="py-2.5 px-2 text-center font-mono-num text-slate-800">${item.zeroTaskCenters.toLocaleString()}</td>
-                    <td class="py-2.5 px-2 text-center font-mono-num text-slate-800">${item.appLoginDone.toLocaleString()}</td>
-                    <td class="py-2.5 px-2 text-center font-mono-num text-slate-800">${item.appLoginPending.toLocaleString()}</td>
-                    <td class="py-2.5 px-2 text-center font-mono-num text-slate-800">${rowLoginPendPct}</td>
-                    <td class="py-2.5 px-2 text-center font-mono-num text-slate-800">${rowTaskPendPct}</td>
+                    <td class="py-2.5 px-2 text-center font-mono-num text-slate-800 dark:text-slate-200">${item.totalCenter.toLocaleString()}</td>
+                    <td class="py-2.5 px-2 text-center font-mono-num text-slate-800 dark:text-slate-200">${item.totalTask.toLocaleString()}</td>
+                    <td class="py-2.5 px-2 text-center font-mono-num text-slate-800 dark:text-slate-200">${item.taskCompleted.toLocaleString()}</td>
+                    <td class="py-2.5 px-2 text-center font-mono-num text-slate-800 dark:text-slate-200">${item.taskPending.toLocaleString()}</td>
+                    <td class="py-2.5 px-2 text-center font-mono-num text-slate-800 dark:text-slate-200">${item.zeroTaskCenters.toLocaleString()}</td>
+                    <td class="py-2.5 px-2 text-center font-mono-num text-slate-800 dark:text-slate-200">${item.appLoginDone.toLocaleString()}</td>
+                    <td class="py-2.5 px-2 text-center font-mono-num text-slate-800 dark:text-slate-200">${item.appLoginPending.toLocaleString()}</td>
+                    <td class="py-2.5 px-2 text-center font-mono-num text-slate-800 dark:text-slate-200">${rowLoginPendPct}</td>
+                    <td class="py-2.5 px-2 text-center font-mono-num text-slate-800 dark:text-slate-200">${rowTaskPendPct}</td>
                     <td class="py-2.5 px-2.5 text-center">
-                      <div class="text-[11px] font-mono-num font-semibold text-slate-800 mb-1">${rowTaskCompPct}</div>
-                      <div class="w-full max-w-[68px] mx-auto bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                      <div class="text-[11px] font-mono-num font-semibold text-slate-800 dark:text-slate-200 mb-1">${rowTaskCompPct}</div>
+                      <div class="w-full max-w-[68px] mx-auto bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
                         <div class="bg-blue-600 h-full rounded-full" style="width: ${rowTaskCompNum}%"></div>
                       </div>
                     </td>
@@ -1967,7 +2050,7 @@
       activeBreakdownEntity = "RM";
 
       document.getElementById('btnEntityRM').className = "px-3 py-1 rounded-lg text-xs font-bold transition bg-[#1e3a8a] text-white shadow-2xs";
-      document.getElementById('btnEntityVendor').className = "px-3 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900";
+      document.getElementById('btnEntityVendor').className = "px-3 py-1 rounded-lg text-xs font-bold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
 
       document.getElementById('drawerService').textContent = r.service;
       document.getElementById('drawerTitle').textContent = r.examName;
