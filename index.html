@@ -1594,12 +1594,44 @@
       }
 
       const exp = currentBreakdownExport;
-      const modeLabel = exp.isVendor ? "Vendor-Wise Pendency" : "RM-Wise Pendency";
+      const modeLabel = exp.isVendor ? "Vendor Wise Status" : "RM Wise Status";
       const phaseLabel = exp.phaseFilter === "ALL" ? "All Phases" : getPhaseLabel(exp.phaseFilter);
+
+      let gtCenter = 0, gtTotal = 0, gtDone = 0, gtPending = 0, gtZeroTask = 0, gtLoginDone = 0, gtLoginPending = 0;
+      exp.rows.forEach(item => {
+        gtCenter += Number(item.totalCenter) || 0;
+        gtTotal += Number(item.totalTask) || 0;
+        gtDone += Number(item.taskCompleted) || 0;
+        gtPending += Number(item.taskPending) || 0;
+        gtZeroTask += Number(item.zeroTaskCenters) || 0;
+        gtLoginDone += Number(item.appLoginDone) || 0;
+        gtLoginPending += Number(item.appLoginPending) || 0;
+      });
+
+      const gtLoginPendPct = gtCenter > 0 ? ((gtLoginPending / gtCenter) * 100).toFixed(1) + '%' : '0.0%';
+      const gtTaskPendPct = gtTotal > 0 ? ((gtPending / gtTotal) * 100).toFixed(1) + '%' : '0.0%';
+      const gtTaskCompPct = gtTotal > 0 ? ((gtDone / gtTotal) * 100).toFixed(1) + '%' : '0.0%';
+
+      const grandTotalCells = [
+        "GRAND TOTAL",
+        gtCenter,
+        gtTotal,
+        gtDone,
+        gtPending,
+        gtZeroTask,
+        gtLoginDone,
+        gtLoginPending,
+        gtLoginPendPct,
+        gtTaskPendPct,
+        gtTaskCompPct
+      ];
+
+      const grandTotalRowHtml = `<tr>${grandTotalCells.map(c =>
+        `<td style="border:1px solid #94a3b8;padding:7px 8px;background:#e2e8f0;color:#0f172a;font-weight:bold;text-align:center;vertical-align:middle;">${escapeHtml(c)}</td>`
+      ).join('')}</tr>`;
 
       const headers = [
         exp.entityHeader,
-        "Phase & Date",
         "Total Center",
         "Total Task",
         "Task Completed",
@@ -1625,7 +1657,6 @@
 
         const cells = [
           item.name,
-          item.subText,
           item.totalCenter,
           item.totalTask,
           item.taskCompleted,
@@ -1638,7 +1669,9 @@
           rowTaskCompPct
         ];
 
-        return `<tr>${cells.map(c => `<td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:center;vertical-align:middle;">${escapeHtml(c)}</td>`).join('')}</tr>`;
+        return `<tr>${cells.map(c =>
+          `<td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:center;vertical-align:middle;">${escapeHtml(c)}</td>`
+        ).join('')}</tr>`;
       }).join('');
 
       const excelHtml = `
@@ -1651,7 +1684,7 @@
             <x:ExcelWorkbook>
               <x:ExcelWorksheets>
                 <x:ExcelWorksheet>
-                  <x:Name>Pendency Report</x:Name>
+                  <x:Name>Status Report</x:Name>
                   <x:WorksheetOptions>
                     <x:DisplayGridlines />
                   </x:WorksheetOptions>
@@ -1663,19 +1696,25 @@
         <body style="font-family:Calibri,Arial,sans-serif;font-size:11pt;">
           <table style="border-collapse:collapse;width:100%;">
             <tr>
-              <td colspan="12" style="font-size:13pt;font-weight:bold;padding:8px;background:#1e3a8a;color:#ffffff;text-align:center;">
+              <td colspan="11" style="font-size:13pt;font-weight:bold;padding:8px;background:#1e3a8a;color:#ffffff;text-align:center;">
                 ${escapeHtml(modeLabel)} (${escapeHtml(phaseLabel)})
+              </td>
+            </tr>
+            <tr>
+              <td colspan="11" style="font-size:10.5pt;font-weight:bold;padding:6px 8px;background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;text-align:center;">
+                Exam Name: ${escapeHtml(exp.examName)} &nbsp;|&nbsp; Shift Date: ${escapeHtml(exp.examDate)}
               </td>
             </tr>
             <tr>
               ${headers.map(h => `<th style="border:1px solid #1e293b;padding:7px 8px;background:#0f172a;color:#ffffff;font-weight:bold;text-align:center;vertical-align:middle;">${escapeHtml(h)}</th>`).join('')}
             </tr>
+            ${grandTotalRowHtml}
             ${bodyRowsHtml}
           </table>
         </body>
         </html>`;
 
-      const safeModeSlug = exp.isVendor ? 'Vendor_Wise' : 'RM_Wise';
+      const safeModeSlug = exp.isVendor ? 'Vendor_Wise_Status' : 'RM_Wise_Status';
       const safePhaseSlug = exp.phaseFilter;
       const fileName = `${safeModeSlug}_${safePhaseSlug}.xls`;
 
