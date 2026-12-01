@@ -218,7 +218,10 @@
           </svg>
         </div>
         <div>
-          <h1 class="font-brand text-sm sm:text-base font-bold text-white leading-tight">OPSVIEW TRACKER</h1>
+          <div class="flex items-center gap-2">
+            <h1 class="font-brand text-sm sm:text-base font-bold text-white leading-tight">OPSVIEW TRACKER</h1>
+            <span id="roleBadge" class="px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider rounded bg-white/15 text-blue-100 border border-white/15">ADMIN</span>
+          </div>
           <p class="text-[11px] text-blue-200/80 leading-tight">innovatiview india limited</p>
         </div>
       </div>
@@ -639,14 +642,15 @@
         </div>
 
         <!-- LIVE REMARKS EDITOR -->
-        <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2.5">
+        <div id="remarkSectionBox" class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2.5">
           <div class="flex items-center justify-between">
             <label class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Operations Remarks (Master Sheet)</label>
             <span id="remarkStatus" class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 hidden">Saved to Sheet ✓</span>
+            <span id="guestRemarkNotice" class="text-[11px] font-semibold text-amber-700 dark:text-amber-400 hidden">View Only (Guest)</span>
           </div>
           <textarea id="drawerRemarkInput" rows="2" placeholder="Write remarks or status notes for this exam..."
-            class="w-full p-3 text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-700 dark:focus:border-blue-500"></textarea>
-          <button id="saveRemarkBtn" onclick="saveRemark()" class="w-full bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-bold py-2.5 rounded-xl transition shadow-sm">
+            class="w-full p-3 text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-700 dark:focus:border-blue-500 disabled:opacity-60 disabled:cursor-not-allowed"></textarea>
+          <button id="saveRemarkBtn" onclick="saveRemark()" class="w-full bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-bold py-2.5 rounded-xl transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
             Save Remark to Master Sheet
           </button>
         </div>
@@ -659,8 +663,10 @@
   </div>
 
   <script>
-    const VALID_USER = "admin";
-    const VALID_PASS = "opsview@2026";
+    const USERS = {
+      admin: { pass: "opsview@2026", role: "admin", label: "ADMIN" },
+      guest: { pass: "guest@2026", role: "guest", label: "GUEST" }
+    };
     const API_URL = "https://script.google.com/macros/s/AKfycbzs0J653hT4Ua8HNuH9ATb9jr5hhbKiyxTZiqXuWS7p_4QuH2w_mpdSbkGf993EuvAK/exec";
 
     const AUTO_SYNC_MS = 30000;
@@ -683,6 +689,33 @@
 
     const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    function getCurrentRole() {
+      return sessionStorage.getItem("opsview_role") === "admin" ? "admin" : "guest";
+    }
+
+    function applyRolePermissions() {
+      const role = getCurrentRole();
+      const isAdmin = role === "admin";
+      const badgeEl = document.getElementById("roleBadge");
+      const remarkInput = document.getElementById("drawerRemarkInput");
+      const saveBtn = document.getElementById("saveRemarkBtn");
+      const guestNotice = document.getElementById("guestRemarkNotice");
+
+      if (badgeEl) {
+        badgeEl.textContent = isAdmin ? "ADMIN" : "GUEST";
+      }
+      if (remarkInput) {
+        remarkInput.disabled = !isAdmin;
+      }
+      if (saveBtn) {
+        saveBtn.disabled = !isAdmin;
+        saveBtn.classList.toggle("hidden", !isAdmin);
+      }
+      if (guestNotice) {
+        guestNotice.classList.toggle("hidden", isAdmin);
+      }
+    }
 
     function isDarkMode() {
       return document.documentElement.classList.contains("dark");
@@ -728,10 +761,12 @@
 
     function handleLogin(e) {
       e.preventDefault();
-      const u = document.getElementById("loginUser").value.trim();
+      const u = document.getElementById("loginUser").value.trim().toLowerCase();
       const p = document.getElementById("loginPass").value.trim();
-      if (u === VALID_USER && p === VALID_PASS) {
+      const matchedUser = USERS[u];
+      if (matchedUser && p === matchedUser.pass) {
         sessionStorage.setItem("opsview_auth", "true");
+        sessionStorage.setItem("opsview_role", matchedUser.role);
         showPortal();
       } else {
         const errBox = document.getElementById("loginError");
@@ -746,12 +781,14 @@
     function logout() {
       if (autoSyncTimer) clearInterval(autoSyncTimer);
       sessionStorage.removeItem("opsview_auth");
+      sessionStorage.removeItem("opsview_role");
       location.reload();
     }
 
     function showPortal() {
       document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("portalApp").classList.remove("hidden");
+      applyRolePermissions();
       syncThemeButtonUI();
       setViewMode(viewMode);
       fetchData(false);
@@ -2068,6 +2105,7 @@
 
       document.getElementById('drawerRemarkInput').value = r.remarks || "";
       document.getElementById('remarkStatus').classList.add('hidden');
+      applyRolePermissions();
 
       const drawer = document.getElementById('detailDrawer');
       drawer.classList.remove('hidden');
@@ -2075,6 +2113,10 @@
     }
 
     async function saveRemark() {
+      if (getCurrentRole() !== "admin") {
+        alert("Guest login ko remark edit ya save karne ki permission nahi hai.");
+        return;
+      }
       if (activeExamIdx === null) return;
       const exam = allExams.find(item => item.idx === activeExamIdx);
       if (!exam) return;
