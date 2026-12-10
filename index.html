@@ -1812,7 +1812,6 @@
         const res = await fetch(url);
         const data = await res.json();
 
-        // Ensure drawer is still showing the same exam
         if (activeExamIdx !== exam.idx) return;
 
         loadingEl.classList.add('hidden');
@@ -1825,7 +1824,7 @@
 
           const selectEl = document.getElementById('liveOpsShiftSelect');
           selectEl.innerHTML = `<option value="ALL">All Shifts (Overall - ${(data.shifts || []).length} Shifts)</option>` +
-            (data.shifts || []).map(s => `<option value="${escapeHtml(s.shiftName)}">${escapeHtml(s.shiftName)}</option>`).join('');
+            (data.shifts || []).map((s, i) => `<option value="${i}">${escapeHtml(s.shiftName)}</option>`).join('');
           selectEl.value = "ALL";
 
           renderLiveOpsDashboard();
@@ -1841,6 +1840,12 @@
       renderLiveOpsDashboard();
     }
 
+    function selectShiftByIndex(idx) {
+      const selectEl = document.getElementById('liveOpsShiftSelect');
+      selectEl.value = String(idx);
+      onLiveOpsShiftChange(String(idx));
+    }
+
     function renderLiveOpsDashboard() {
       if (!currentLiveOpsData) return;
       const data = currentLiveOpsData;
@@ -1853,10 +1858,11 @@
       if (activeLiveOpsShift === "ALL") {
         metrics = data.overall;
         pillLabel = `ALL SHIFTS (${shifts.length})`;
-        tableRows = shifts.map(s => {
+        tableRows = shifts.map((s, idx) => {
           const appPendPct = s.totalCenters > 0 ? ((s.appLoginPending / s.totalCenters) * 100).toFixed(2) + "%" : "0.00%";
           const zeroC = (s.rms || []).reduce((acc, r) => acc + (Number(r.centerZeroTask) || 0), 0);
           return {
+            shiftIndex: idx,
             label: s.shiftName,
             subLabel: `${(s.rms || []).length} RM(s)`,
             totalCenters: s.totalCenters,
@@ -1872,7 +1878,8 @@
           };
         });
       } else {
-        const s = shifts.find(item => item.shiftName === activeLiveOpsShift);
+        const idx = parseInt(activeLiveOpsShift, 10);
+        const s = shifts[idx];
         if (!s) return;
         const zeroC = (s.rms || []).reduce((acc, r) => acc + (Number(r.centerZeroTask) || 0), 0);
         metrics = {
@@ -1972,7 +1979,7 @@
             <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200">
               ${tableRows.map(row => `
                 <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 ${activeLiveOpsShift === 'ALL' ? 'cursor-pointer' : ''}"
-                    ${activeLiveOpsShift === 'ALL' ? `onclick="document.getElementById('liveOpsShiftSelect').value='${escapeHtml(row.label)}'; onLiveOpsShiftChange('${escapeHtml(row.label)}');"` : ''}>
+                    ${activeLiveOpsShift === 'ALL' ? `onclick="selectShiftByIndex(${row.shiftIndex})"` : ''}>
                   <td class="py-2.5 px-3">
                     <div class="font-semibold text-slate-900 dark:text-white">${escapeHtml(row.label)}</div>
                     <div class="text-[10px] text-slate-500 dark:text-slate-400">${escapeHtml(row.subLabel)}</div>
@@ -2412,7 +2419,9 @@
         syncPhaseGraphButtonUI();
         renderPhaseComparisonGraph(exam, []);
         breakdownSec.classList.add('hidden');
-        fallbackSec.classList.remove('hidden');
+        if (!currentLiveOpsData) {
+          fallbackSec.classList.remove('hidden');
+        }
         phaseBadge.classList.add('hidden');
 
         document.getElementById('drawerCenters').textContent = exam.centers;
