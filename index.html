@@ -422,7 +422,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div>
             <h2 id="dataViewTitle" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">All Exam Data</h2>
-            <p id="dataViewSubtitle" class="text-xs text-slate-500 dark:text-slate-400">Click any project row to view RM-Wise & Vendor-Wise pendency across TS / MD / ES phases</p>
+            <p id="dataViewSubtitle" class="text-xs text-slate-500 dark:text-slate-400">Click any project row to view Live Ops Dashboard, RM-Wise & Vendor-Wise pendency</p>
           </div>
         </div>
 
@@ -551,6 +551,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <span id="drawerService" class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-blue-50 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800">SERVICE</span>
               <span id="drawerPhaseBadge" class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hidden">MULTI-SHEET LINKED</span>
+              <span id="drawerLiveOpsBadge" class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-blue-50 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800 hidden">LIVE OPS DASHBOARD</span>
             </div>
             <h2 id="drawerTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-2">Exam Name</h2>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -558,6 +559,66 @@
             </p>
           </div>
           <button onclick="closeDrawer()" class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 w-8 h-8 rounded-lg flex items-center justify-center font-bold transition shrink-0">✕</button>
+        </div>
+
+        <!-- LIVE OPS DASHBOARD LOADING INDICATOR -->
+        <div id="liveOpsLoading" class="hidden border border-slate-200 dark:border-slate-800 rounded-xl p-6 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-center gap-3">
+          <div class="loader" style="width:22px;height:22px;border-width:2.5px;"></div>
+          <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Loading Live Ops Dashboard data...</span>
+        </div>
+
+        <!-- LIVE OPS DASHBOARD SECTION (SEMI-CIRCLE GRAPH + SHIFT/RM TABLE) -->
+        <div id="liveOpsDashboardSection" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">Live Task Status & Shift Breakdown</h3>
+              <p id="liveOpsSubLabel" class="text-[11px] text-slate-500 dark:text-slate-400">Synced directly from Ops Dashboard Sheet</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="liveOpsShiftSelect" onchange="onLiveOpsShiftChange(this.value)"
+                class="pro-select px-3 py-1.5 text-xs font-semibold rounded-xl cursor-pointer">
+                <option value="ALL">All Shifts (Overall)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- SEMI-CIRCLE GAUGE + 6 KPI CARDS -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            <!-- Semi-Circle Task Gauge Card -->
+            <div class="lg:col-span-5 border border-slate-200 dark:border-slate-800 rounded-xl p-4 bg-slate-50/70 dark:bg-slate-800/40 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Task Completion Status</span>
+                <span id="semiCircleShiftPill" class="text-[10px] font-mono-num font-bold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800">OVERALL</span>
+              </div>
+              <div class="relative h-40 w-full flex items-center justify-center mt-2">
+                <canvas id="liveOpsSemiCircleChart"></canvas>
+                <div class="pointer-events-none absolute inset-x-0 bottom-3 flex flex-col items-center justify-center">
+                  <span id="semiCircleCenterPct" class="text-2xl font-extrabold font-mono-num text-slate-900 dark:text-white leading-none">0.00%</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">Completed</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2 pt-3 mt-2 border-t border-slate-200 dark:border-slate-700 text-center">
+                <div>
+                  <p class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Total</p>
+                  <p id="semiTotalVal" class="text-xs font-extrabold font-mono-num text-slate-900 dark:text-white mt-0.5">0</p>
+                </div>
+                <div>
+                  <p class="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-400">Completed</p>
+                  <p id="semiCompletedVal" class="text-xs font-extrabold font-mono-num text-emerald-700 dark:text-emerald-400 mt-0.5">0</p>
+                </div>
+                <div>
+                  <p class="text-[10px] uppercase font-bold text-rose-700 dark:text-rose-400">Pending</p>
+                  <p id="semiPendingVal" class="text-xs font-extrabold font-mono-num text-rose-700 dark:text-rose-400 mt-0.5">0</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6 KPI Summary Cards -->
+            <div id="liveOpsKpiGrid" class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <!-- Shift-wise / RM-wise Table -->
+          <div id="liveOpsTableContainer" class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-white dark:bg-slate-900"></div>
         </div>
 
         <!-- PHASE & VENDOR / RM BREAKDOWN SECTION -->
@@ -699,6 +760,7 @@
       guest: { pass: "guest@2026", role: "guest", label: "GUEST" }
     };
     const API_URL = "https://script.google.com/macros/s/AKfycbzs0J653hT4Ua8HNuH9ATb9jr5hhbKiyxTZiqXuWS7p_4QuH2w_mpdSbkGf993EuvAK/exec";
+    const OPS_DASHBOARD_API = "https://script.google.com/macros/s/AKfycbx3WR9jPgNQtDR5o3auTrJfGbF1MytLKSfvYQPkQYwsOplE_KTiymt-OrP48IQCE_9jiQ/exec";
 
     const AUTO_SYNC_MS = 30000;
     let autoSyncTimer = null;
@@ -714,6 +776,9 @@
     let serviceChartInstance = null;
     let pmChartInstance = null;
     let drawerPhaseChartInstance = null;
+    let liveOpsChartInstance = null;
+    let currentLiveOpsData = null;
+    let activeLiveOpsShift = "ALL";
     let activeExamIdx = null;
     let activePhaseFilter = "ALL";
     let activeBreakdownEntity = "RM";
@@ -774,6 +839,9 @@
       syncThemeButtonUI();
       if (currentTab === "dashboard" && allExams.length > 0) {
         updateCharts(allExams);
+      }
+      if (currentLiveOpsData) {
+        renderLiveOpsDashboard();
       }
       if (showPhaseGraph && activeExamIdx !== null) {
         const exam = allExams.find(item => item.idx === activeExamIdx);
@@ -1170,7 +1238,7 @@
 
         if (tab === 'exams') {
           document.getElementById('dataViewTitle').textContent = "All Exam Data";
-          document.getElementById('dataViewSubtitle').textContent = "Click any project row to view RM-Wise & Vendor-Wise pendency across TS / MD / ES phases";
+          document.getElementById('dataViewSubtitle').textContent = "Click any project row to view Live Ops Dashboard, RM-Wise & Vendor-Wise pendency";
           periodStrip.classList.add('hidden');
           yearEl.classList.add('hidden');
           monthEl.classList.add('hidden');
@@ -1717,6 +1785,270 @@
           </div>
         </div>`;
       }).join('');
+    }
+
+    /* ============================================================
+       LIVE OPS DASHBOARD (SEMI-CIRCLE GRAPH + SHIFT/RM BREAKDOWN)
+       ============================================================ */
+    async function fetchLiveOpsDashboard(exam) {
+      const loadingEl = document.getElementById('liveOpsLoading');
+      const secEl = document.getElementById('liveOpsDashboardSection');
+      const badgeEl = document.getElementById('drawerLiveOpsBadge');
+      const fallbackSec = document.getElementById('compiledFallbackSection');
+
+      currentLiveOpsData = null;
+      activeLiveOpsShift = "ALL";
+      secEl.classList.add('hidden');
+      badgeEl.classList.add('hidden');
+      loadingEl.classList.remove('hidden');
+
+      if (liveOpsChartInstance) {
+        liveOpsChartInstance.destroy();
+        liveOpsChartInstance = null;
+      }
+
+      try {
+        const url = `${OPS_DASHBOARD_API}?exam=${encodeURIComponent(exam.examName)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        // Ensure drawer is still showing the same exam
+        if (activeExamIdx !== exam.idx) return;
+
+        loadingEl.classList.add('hidden');
+
+        if (data && data.status === "success" && data.overall) {
+          currentLiveOpsData = data;
+          secEl.classList.remove('hidden');
+          badgeEl.classList.remove('hidden');
+          fallbackSec.classList.add('hidden');
+
+          const selectEl = document.getElementById('liveOpsShiftSelect');
+          selectEl.innerHTML = `<option value="ALL">All Shifts (Overall - ${(data.shifts || []).length} Shifts)</option>` +
+            (data.shifts || []).map(s => `<option value="${escapeHtml(s.shiftName)}">${escapeHtml(s.shiftName)}</option>`).join('');
+          selectEl.value = "ALL";
+
+          renderLiveOpsDashboard();
+        }
+      } catch (err) {
+        loadingEl.classList.add('hidden');
+        console.warn("Live Ops Dashboard fetch skipped:", err);
+      }
+    }
+
+    function onLiveOpsShiftChange(shiftVal) {
+      activeLiveOpsShift = shiftVal;
+      renderLiveOpsDashboard();
+    }
+
+    function renderLiveOpsDashboard() {
+      if (!currentLiveOpsData) return;
+      const data = currentLiveOpsData;
+      const shifts = data.shifts || [];
+
+      let metrics;
+      let pillLabel = "OVERALL";
+      let tableRows = [];
+
+      if (activeLiveOpsShift === "ALL") {
+        metrics = data.overall;
+        pillLabel = `ALL SHIFTS (${shifts.length})`;
+        tableRows = shifts.map(s => {
+          const appPendPct = s.totalCenters > 0 ? ((s.appLoginPending / s.totalCenters) * 100).toFixed(2) + "%" : "0.00%";
+          const zeroC = (s.rms || []).reduce((acc, r) => acc + (Number(r.centerZeroTask) || 0), 0);
+          return {
+            label: s.shiftName,
+            subLabel: `${(s.rms || []).length} RM(s)`,
+            totalCenters: s.totalCenters,
+            totalTasks: s.totalTasks,
+            completedTasks: s.completedTasks,
+            pendingTasks: s.pendingTasks,
+            centerZeroTask: zeroC,
+            appLoginDone: s.appLoginDone,
+            appLoginPending: s.appLoginPending,
+            appLoginPendingPct: appPendPct,
+            taskPendingPct: Number(s.pendingPct || 0).toFixed(2) + "%",
+            taskCompletedPctNum: Number(s.completedPct || 0)
+          };
+        });
+      } else {
+        const s = shifts.find(item => item.shiftName === activeLiveOpsShift);
+        if (!s) return;
+        const zeroC = (s.rms || []).reduce((acc, r) => acc + (Number(r.centerZeroTask) || 0), 0);
+        metrics = {
+          totalCenters: s.totalCenters,
+          totalTasks: s.totalTasks,
+          completedTasks: s.completedTasks,
+          pendingTasks: s.pendingTasks,
+          centerZeroTask: zeroC,
+          appLoginDone: s.appLoginDone,
+          appLoginPending: s.appLoginPending,
+          completedPct: s.completedPct,
+          pendingPct: s.pendingPct,
+          appLoginPendingPct: s.totalCenters > 0 ? Number(((s.appLoginPending / s.totalCenters) * 100).toFixed(2)) : 0
+        };
+        pillLabel = s.shiftName;
+        tableRows = (s.rms || []).map(r => {
+          const compPct = r.totalTasks > 0 ? Number(((r.completedTasks / r.totalTasks) * 100).toFixed(2)) : 0;
+          return {
+            label: r.rmName,
+            subLabel: s.shiftName,
+            totalCenters: r.totalCenters,
+            totalTasks: r.totalTasks,
+            completedTasks: r.completedTasks,
+            pendingTasks: r.pendingTasks,
+            centerZeroTask: r.centerZeroTask,
+            appLoginDone: r.appLoginDone,
+            appLoginPending: r.appLoginPending,
+            appLoginPendingPct: Number(r.appLoginPendingPct || 0).toFixed(2) + "%",
+            taskPendingPct: Number(r.taskPendingPct || 0).toFixed(2) + "%",
+            taskCompletedPctNum: compPct
+          };
+        });
+      }
+
+      document.getElementById('semiCircleShiftPill').textContent = pillLabel;
+      document.getElementById('semiCircleCenterPct').textContent = Number(metrics.completedPct || 0).toFixed(2) + "%";
+      document.getElementById('semiTotalVal').textContent = Number(metrics.totalTasks || 0).toLocaleString();
+      document.getElementById('semiCompletedVal').textContent = Number(metrics.completedTasks || 0).toLocaleString();
+      document.getElementById('semiPendingVal').textContent = Number(metrics.pendingTasks || 0).toLocaleString();
+
+      renderSemiCircleChart(
+        Number(metrics.totalTasks || 0),
+        Number(metrics.completedTasks || 0),
+        Number(metrics.pendingTasks || 0)
+      );
+
+      const appDonePct = metrics.totalCenters > 0
+        ? ((metrics.appLoginDone / metrics.totalCenters) * 100).toFixed(2) + "%"
+        : "0.00%";
+
+      document.getElementById('liveOpsKpiGrid').innerHTML = `
+        <div class="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
+          <p class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Total Centers</p>
+          <p class="text-lg font-extrabold font-mono-num text-slate-900 dark:text-white mt-1">${Number(metrics.totalCenters || 0).toLocaleString()}</p>
+        </div>
+        <div class="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
+          <p class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Total Tasks</p>
+          <p class="text-lg font-extrabold font-mono-num text-slate-900 dark:text-white mt-1">${Number(metrics.totalTasks || 0).toLocaleString()}</p>
+        </div>
+        <div class="bg-emerald-50/70 dark:bg-emerald-950/40 p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-800 flex flex-col justify-between">
+          <p class="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-400">Completed (${Number(metrics.completedPct || 0).toFixed(2)}%)</p>
+          <p class="text-lg font-extrabold font-mono-num text-emerald-800 dark:text-emerald-300 mt-1">${Number(metrics.completedTasks || 0).toLocaleString()}</p>
+        </div>
+        <div class="bg-rose-50/70 dark:bg-rose-950/40 p-3.5 rounded-xl border border-rose-200 dark:border-rose-800 flex flex-col justify-between">
+          <p class="text-[10px] uppercase font-bold text-rose-700 dark:text-rose-400">Pending (${Number(metrics.pendingPct || 0).toFixed(2)}%)</p>
+          <p class="text-lg font-extrabold font-mono-num text-rose-800 dark:text-rose-300 mt-1">${Number(metrics.pendingTasks || 0).toLocaleString()}</p>
+        </div>
+        <div class="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
+          <p class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Center With 0 Task</p>
+          <p class="text-lg font-extrabold font-mono-num text-slate-900 dark:text-white mt-1">${Number(metrics.centerZeroTask || 0).toLocaleString()}</p>
+        </div>
+        <div class="bg-blue-50/70 dark:bg-blue-950/40 p-3.5 rounded-xl border border-blue-200 dark:border-blue-800 flex flex-col justify-between">
+          <p class="text-[10px] uppercase font-bold text-blue-800 dark:text-blue-300">App Login (${appDonePct})</p>
+          <p class="text-lg font-extrabold font-mono-num text-blue-900 dark:text-blue-200 mt-1">${Number(metrics.appLoginDone || 0).toLocaleString()} <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">/ ${Number(metrics.totalCenters || 0).toLocaleString()}</span></p>
+        </div>
+      `;
+
+      const firstColHeader = activeLiveOpsShift === "ALL" ? "SHIFT / EXAM DAY" : "RM NAME";
+      document.getElementById('liveOpsTableContainer').innerHTML = `
+        <div class="overflow-x-auto max-h-80">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-[#0f172a] dark:bg-slate-800 text-white text-[10px] uppercase font-bold tracking-wider sticky top-0 z-10">
+              <tr>
+                <th class="py-2.5 px-3">${firstColHeader}</th>
+                <th class="py-2.5 px-2 text-center">TOTAL CENTER</th>
+                <th class="py-2.5 px-2 text-center">TOTAL TASK</th>
+                <th class="py-2.5 px-2 text-center">COMPLETED</th>
+                <th class="py-2.5 px-2 text-center">PENDING</th>
+                <th class="py-2.5 px-2 text-center">0 TASK CENTER</th>
+                <th class="py-2.5 px-2 text-center">APP LOGIN DONE</th>
+                <th class="py-2.5 px-2 text-center">LOGIN PENDING</th>
+                <th class="py-2.5 px-2 text-center">LOGIN PEND %</th>
+                <th class="py-2.5 px-2 text-center">TASK PEND %</th>
+                <th class="py-2.5 px-2.5 text-center">COMPLETED %</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200">
+              ${tableRows.map(row => `
+                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 ${activeLiveOpsShift === 'ALL' ? 'cursor-pointer' : ''}"
+                    ${activeLiveOpsShift === 'ALL' ? `onclick="document.getElementById('liveOpsShiftSelect').value='${escapeHtml(row.label)}'; onLiveOpsShiftChange('${escapeHtml(row.label)}');"` : ''}>
+                  <td class="py-2.5 px-3">
+                    <div class="font-semibold text-slate-900 dark:text-white">${escapeHtml(row.label)}</div>
+                    <div class="text-[10px] text-slate-500 dark:text-slate-400">${escapeHtml(row.subLabel)}</div>
+                  </td>
+                  <td class="py-2.5 px-2 text-center font-mono-num">${Number(row.totalCenters).toLocaleString()}</td>
+                  <td class="py-2.5 px-2 text-center font-mono-num font-bold">${Number(row.totalTasks).toLocaleString()}</td>
+                  <td class="py-2.5 px-2 text-center font-mono-num font-semibold text-emerald-700 dark:text-emerald-400">${Number(row.completedTasks).toLocaleString()}</td>
+                  <td class="py-2.5 px-2 text-center font-mono-num font-semibold text-rose-700 dark:text-rose-400">${Number(row.pendingTasks).toLocaleString()}</td>
+                  <td class="py-2.5 px-2 text-center font-mono-num">${Number(row.centerZeroTask).toLocaleString()}</td>
+                  <td class="py-2.5 px-2 text-center font-mono-num">${Number(row.appLoginDone).toLocaleString()}</td>
+                  <td class="py-2.5 px-2 text-center font-mono-num">${Number(row.appLoginPending).toLocaleString()}</td>
+                  <td class="py-2.5 px-2 text-center font-mono-num">${row.appLoginPendingPct}</td>
+                  <td class="py-2.5 px-2 text-center font-mono-num">${row.taskPendingPct}</td>
+                  <td class="py-2.5 px-2.5 text-center">
+                    <div class="text-[11px] font-mono-num font-semibold mb-1">${row.taskCompletedPctNum.toFixed(2)}%</div>
+                    <div class="w-full max-w-[68px] mx-auto bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                      <div class="bg-[#1e3a8a] dark:bg-blue-500 h-full rounded-full" style="width: ${Math.min(100, row.taskCompletedPctNum)}%"></div>
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderSemiCircleChart(total, completed, pending) {
+      const dark = isDarkMode();
+      const canvas = document.getElementById('liveOpsSemiCircleChart');
+      if (!canvas) return;
+
+      if (liveOpsChartInstance) {
+        liveOpsChartInstance.destroy();
+      }
+
+      const hasData = total > 0;
+      const chartData = hasData ? [completed, pending] : [0, 1];
+      const chartColors = hasData
+        ? [dark ? '#10b981' : '#059669', dark ? '#334155' : '#cbd5e1']
+        : [dark ? '#1e293b' : '#e2e8f0', dark ? '#1e293b' : '#e2e8f0'];
+
+      liveOpsChartInstance = new Chart(canvas, {
+        type: 'doughnut',
+        data: {
+          labels: ['Task Completed', 'Task Pending'],
+          datasets: [{
+            data: chartData,
+            backgroundColor: chartColors,
+            borderColor: dark ? '#111827' : '#ffffff',
+            borderWidth: 2,
+            hoverOffset: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          rotation: -90,
+          circumference: 180,
+          cutout: '74%',
+          animation: { duration: 400 },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              enabled: hasData,
+              callbacks: {
+                label: function(ctx) {
+                  const val = Number(ctx.parsed || 0);
+                  const pct = total > 0 ? ((val / total) * 100).toFixed(2) : "0.00";
+                  return `${ctx.label}: ${val.toLocaleString()} (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
     }
 
     function getPhaseLabel(code) {
@@ -2320,6 +2652,7 @@
       document.getElementById('drawerPM').textContent = r.pm;
 
       renderPhaseBreakdown(r);
+      fetchLiveOpsDashboard(r);
 
       document.getElementById('drawerRemarkInput').value = r.remarks || "";
       document.getElementById('remarkStatus').classList.add('hidden');
@@ -2371,9 +2704,14 @@
 
     function closeDrawer() {
       showPhaseGraph = false;
+      currentLiveOpsData = null;
       if (drawerPhaseChartInstance) {
         drawerPhaseChartInstance.destroy();
         drawerPhaseChartInstance = null;
+      }
+      if (liveOpsChartInstance) {
+        liveOpsChartInstance.destroy();
+        liveOpsChartInstance = null;
       }
       const drawer = document.getElementById('detailDrawer');
       drawer.classList.add('hidden');
