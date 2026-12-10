@@ -2186,11 +2186,9 @@
           label: '0-Task Centers',
           value: zeroTask,
           color: dark ? '#8b5cf6' : '#7c3aed',
-          inDonut: false
+          inDonut: true
         }
       ];
-
-      const hasData = totalCenters > 0 || loginDone > 0 || loginPend > 0 || zeroTask > 0;
 
       const legendEl = document.getElementById('centerLoginLegendList');
       if (legendEl) {
