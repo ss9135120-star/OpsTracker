@@ -620,7 +620,40 @@
             </div>
 
             <!-- 6 KPI Summary Cards -->
-            <div id="liveOpsKpiGrid" class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+            <!-- Center & Login Donut Breakdown Card -->
+            <div id="liveOpsKpiGrid" class="lg:col-span-6 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 bg-slate-50/70 dark:bg-slate-800/40 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Center & App Login Status</span>
+                <span id="centerLoginDonutPctBadge" class="text-[10px] font-mono-num font-bold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800">0.00% LOGIN</span>
+              </div>
+
+              <div class="grid grid-cols-12 gap-2.5 items-center my-auto py-1">
+                <div class="col-span-6 relative h-40 w-full flex items-center justify-center">
+                  <canvas id="liveOpsCenterLoginChart"></canvas>
+                  <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+                    <span id="centerLoginCenterVal" class="text-lg font-extrabold font-mono-num text-slate-900 dark:text-white leading-none">0</span>
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">Centers</span>
+                  </div>
+                </div>
+
+                <div id="centerLoginLegendList" class="col-span-6 space-y-2 text-[11px]"></div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-2.5 border-t border-slate-200 dark:border-slate-700 text-center">
+                <div>
+                  <p class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">0-Task</p>
+                  <p id="kpiZeroTaskQuick" class="text-xs font-extrabold font-mono-num text-slate-900 dark:text-white mt-0.5">0</p>
+                </div>
+                <div>
+                  <p class="text-[10px] uppercase font-bold text-blue-800 dark:text-blue-300">Login Done</p>
+                  <p id="kpiLoginDoneQuick" class="text-xs font-extrabold font-mono-num text-blue-800 dark:text-blue-300 mt-0.5">0</p>
+                </div>
+                <div>
+                  <p class="text-[10px] uppercase font-bold text-amber-700 dark:text-amber-400">Login Pend</p>
+                  <p id="kpiLoginPendQuick" class="text-xs font-extrabold font-mono-num text-amber-700 dark:text-amber-400 mt-0.5">0</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- Shift-wise / RM-wise Table -->
@@ -783,6 +816,7 @@
     let pmChartInstance = null;
     let drawerPhaseChartInstance = null;
     let liveOpsChartInstance = null;
+    let liveOpsCenterLoginChartInstance = null;
     let currentLiveOpsData = null;
     let activeLiveOpsShift = "ALL";
     let activeExamIdx = null;
@@ -1812,6 +1846,14 @@
         liveOpsChartInstance.destroy();
         liveOpsChartInstance = null;
       }
+      if (liveOpsCenterLoginChartInstance) {
+        liveOpsCenterLoginChartInstance.destroy();
+        liveOpsCenterLoginChartInstance = null;
+      }
+      if (liveOpsCenterLoginChartInstance) {
+        liveOpsCenterLoginChartInstance.destroy();
+        liveOpsCenterLoginChartInstance = null;
+      }
 
       try {
         const url = `${OPS_DASHBOARD_API}?exam=${encodeURIComponent(exam.examName)}`;
@@ -1950,32 +1992,13 @@
         zeroTaskCenters: zeroTaskNum
       });
 
-      document.getElementById('liveOpsKpiGrid').innerHTML = `
-        <div class="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
-          <p class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Total Centers</p>
-          <p class="text-lg font-extrabold font-mono-num text-slate-900 dark:text-white mt-1">${totalCentersNum.toLocaleString()}</p>
-        </div>
-        <div class="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
-          <p class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Total Tasks</p>
-          <p class="text-lg font-extrabold font-mono-num text-slate-900 dark:text-white mt-1">${totalTasksNum.toLocaleString()}</p>
-        </div>
-        <div class="bg-emerald-50/70 dark:bg-emerald-950/40 p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-800 flex flex-col justify-between">
-          <p class="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-400">Completed (${Number(metrics.completedPct || 0).toFixed(2)}%)</p>
-          <p class="text-lg font-extrabold font-mono-num text-emerald-800 dark:text-emerald-300 mt-1">${completedTasksNum.toLocaleString()}</p>
-        </div>
-        <div class="bg-rose-50/70 dark:bg-rose-950/40 p-3.5 rounded-xl border border-rose-200 dark:border-rose-800 flex flex-col justify-between">
-          <p class="text-[10px] uppercase font-bold text-rose-700 dark:text-rose-400">Pending (${Number(metrics.pendingPct || 0).toFixed(2)}%)</p>
-          <p class="text-lg font-extrabold font-mono-num text-rose-800 dark:text-rose-300 mt-1">${pendingTasksNum.toLocaleString()}</p>
-        </div>
-        <div class="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
-          <p class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Center With 0 Task</p>
-          <p class="text-lg font-extrabold font-mono-num text-slate-900 dark:text-white mt-1">${zeroTaskNum.toLocaleString()}</p>
-        </div>
-        <div class="bg-blue-50/70 dark:bg-blue-950/40 p-3.5 rounded-xl border border-blue-200 dark:border-blue-800 flex flex-col justify-between">
-          <p class="text-[10px] uppercase font-bold text-blue-800 dark:text-blue-300">App Login (${appDonePct})</p>
-          <p class="text-lg font-extrabold font-mono-num text-blue-900 dark:text-blue-200 mt-1">${appLoginDoneNum.toLocaleString()} <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">/ ${totalCentersNum.toLocaleString()}</span></p>
-        </div>
-      `;
+      renderCenterLoginCircleChart({
+        totalCenters: totalCentersNum,
+        appLoginDone: appLoginDoneNum,
+        appLoginPending: appLoginPendingNum,
+        zeroTaskCenters: zeroTaskNum,
+        appDonePct: appDonePct
+      });
 
       const firstColHeader = activeLiveOpsShift === "ALL" ? "SHIFT / EXAM DAY" : "RM NAME";
       document.getElementById('liveOpsTableContainer').innerHTML = `
@@ -2126,6 +2149,106 @@
                 label: function(ctx) {
                   const val = Number(ctx.parsed || 0);
                   const pct = sumAll > 0 ? ((val / sumAll) * 100).toFixed(2) : "0.00";
+                  return `${ctx.label}: ${val.toLocaleString()} (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderCenterLoginCircleChart(payload) {
+      const dark = isDarkMode();
+      const canvas = document.getElementById('liveOpsCenterLoginChart');
+      if (!canvas) return;
+
+      const totalCenters = Math.max(0, Number(payload.totalCenters || 0));
+      const loginDone = Math.max(0, Number(payload.appLoginDone || 0));
+      const loginPend = Math.max(0, Number(payload.appLoginPending || 0));
+      const zeroTask = Math.max(0, Number(payload.zeroTaskCenters || 0));
+
+      const centerValEl = document.getElementById('centerLoginCenterVal');
+      if (centerValEl) centerValEl.textContent = totalCenters.toLocaleString();
+
+      const badgeEl = document.getElementById('centerLoginDonutPctBadge');
+      if (badgeEl) badgeEl.textContent = `${payload.appDonePct || '0.00%'} LOGIN`;
+
+      const zEl = document.getElementById('kpiZeroTaskQuick');
+      const dEl = document.getElementById('kpiLoginDoneQuick');
+      const pEl = document.getElementById('kpiLoginPendQuick');
+      if (zEl) zEl.textContent = zeroTask.toLocaleString();
+      if (dEl) dEl.textContent = `${loginDone.toLocaleString()} / ${totalCenters.toLocaleString()}`;
+      if (pEl) pEl.textContent = loginPend.toLocaleString();
+
+      const items = [
+        {
+          label: 'App Login Done',
+          value: loginDone,
+          color: dark ? '#3b82f6' : '#1d4ed8'
+        },
+        {
+          label: 'Login Pending',
+          value: loginPend,
+          color: dark ? '#f59e0b' : '#d97706'
+        },
+        {
+          label: '0-Task Centers',
+          value: zeroTask,
+          color: dark ? '#8b5cf6' : '#7c3aed'
+        }
+      ];
+
+      const totalCircle = items.reduce((a, b) => a + b.value, 0);
+      const hasData = totalCircle > 0;
+
+      const legendEl = document.getElementById('centerLoginLegendList');
+      if (legendEl) {
+        legendEl.innerHTML = items.map(it => {
+          const pct = totalCircle > 0 ? ((it.value / totalCircle) * 100).toFixed(1) + '%' : '0.0%';
+          return `
+            <div class="flex items-center justify-between gap-2 whitespace-nowrap">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${it.color};"></span>
+                <span class="text-slate-700 dark:text-slate-300 font-medium">${it.label}</span>
+              </div>
+              <span class="font-mono-num font-bold text-slate-900 dark:text-white">${it.value.toLocaleString()} <span class="text-[10px] text-slate-500 dark:text-slate-400">(${pct})</span></span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (liveOpsCenterLoginChartInstance) {
+        liveOpsCenterLoginChartInstance.destroy();
+      }
+
+      liveOpsCenterLoginChartInstance = new Chart(canvas, {
+        type: 'doughnut',
+        data: {
+          labels: hasData ? items.map(i => i.label) : ['No Data'],
+          datasets: [{
+            data: hasData ? items.map(i => i.value) : [1],
+            backgroundColor: hasData
+              ? items.map(i => i.color)
+              : [dark ? '#1e293b' : '#e2e8f0'],
+            borderColor: dark ? '#111827' : '#ffffff',
+            borderWidth: 2,
+            hoverOffset: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '68%',
+          animation: { duration: 350 },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              enabled: hasData,
+              callbacks: {
+                label: function(ctx) {
+                  const val = Number(ctx.parsed || 0);
+                  const pct = totalCircle > 0 ? ((val / totalCircle) * 100).toFixed(2) : '0.00';
                   return `${ctx.label}: ${val.toLocaleString()} (${pct}%)`;
                 }
               }
