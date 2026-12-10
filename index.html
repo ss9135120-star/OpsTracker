@@ -586,17 +586,23 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
             <!-- Semi-Circle Task Gauge Card -->
             <div class="lg:col-span-5 border border-slate-200 dark:border-slate-800 rounded-xl p-4 bg-slate-50/70 dark:bg-slate-800/40 flex flex-col justify-between">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Task Completion Status</span>
                 <span id="semiCircleShiftPill" class="text-[10px] font-mono-num font-bold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800">OVERALL</span>
               </div>
-              <div class="relative h-40 w-full flex items-center justify-center mt-2">
-                <canvas id="liveOpsSemiCircleChart"></canvas>
-                <div class="pointer-events-none absolute inset-x-0 bottom-3 flex flex-col items-center justify-center">
-                  <span id="semiCircleCenterPct" class="text-2xl font-extrabold font-mono-num text-slate-900 dark:text-white leading-none">0.00%</span>
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">Completed</span>
+
+              <div class="grid grid-cols-12 gap-2 items-center mt-2">
+                <div class="col-span-7 relative h-36 w-full flex items-center justify-center">
+                  <canvas id="liveOpsSemiCircleChart"></canvas>
+                  <div class="pointer-events-none absolute inset-x-0 bottom-2 flex flex-col items-center justify-center">
+                    <span id="semiCircleCenterPct" class="text-xl font-extrabold font-mono-num text-slate-900 dark:text-white leading-none">0.00%</span>
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5">Completed</span>
+                  </div>
                 </div>
+
+                <div id="semiCircleLegendList" class="col-span-5 space-y-1.5 text-[11px]"></div>
               </div>
+
               <div class="grid grid-cols-3 gap-2 pt-3 mt-2 border-t border-slate-200 dark:border-slate-700 text-center">
                 <div>
                   <p class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Total</p>
@@ -1935,41 +1941,14 @@
       document.getElementById('semiCompletedVal').textContent = completedTasksNum.toLocaleString();
       document.getElementById('semiPendingVal').textContent = pendingTasksNum.toLocaleString();
 
-      const canvasEl = document.getElementById('liveOpsSemiCircleChart');
-      const semiCard = canvasEl ? canvasEl.parentElement.parentElement : null;
-      if (semiCard) {
-        let extraSummaryBox = semiCard.querySelector('#semiGraphAllMetricsBox');
-        if (!extraSummaryBox) {
-          extraSummaryBox = document.createElement('div');
-          extraSummaryBox.id = 'semiGraphAllMetricsBox';
-          extraSummaryBox.className = 'mt-3 pt-2.5 border-t border-slate-200 dark:border-slate-700 grid grid-cols-2 gap-2 text-[11px]';
-          semiCard.appendChild(extraSummaryBox);
-        }
-        extraSummaryBox.innerHTML = `
-          <div class="flex items-center justify-between bg-white/80 dark:bg-slate-900/70 px-2.5 py-1.5 rounded-lg border border-slate-200/80 dark:border-slate-700">
-            <span class="text-slate-500 dark:text-slate-400 font-semibold">Total Task</span>
-            <span class="font-mono-num font-bold text-slate-900 dark:text-white">${totalTasksNum.toLocaleString()}</span>
-          </div>
-          <div class="flex items-center justify-between bg-white/80 dark:bg-slate-900/70 px-2.5 py-1.5 rounded-lg border border-slate-200/80 dark:border-slate-700">
-            <span class="text-rose-700 dark:text-rose-400 font-semibold">Pending</span>
-            <span class="font-mono-num font-bold text-rose-700 dark:text-rose-400">${pendingTasksNum.toLocaleString()}</span>
-          </div>
-          <div class="flex items-center justify-between bg-white/80 dark:bg-slate-900/70 px-2.5 py-1.5 rounded-lg border border-slate-200/80 dark:border-slate-700">
-            <span class="text-blue-800 dark:text-blue-300 font-semibold">App Login</span>
-            <span class="font-mono-num font-bold text-blue-900 dark:text-blue-200">${appLoginDoneNum.toLocaleString()} / ${totalCentersNum.toLocaleString()} (${appDonePct})</span>
-          </div>
-          <div class="flex items-center justify-between bg-white/80 dark:bg-slate-900/70 px-2.5 py-1.5 rounded-lg border border-slate-200/80 dark:border-slate-700">
-            <span class="text-amber-700 dark:text-amber-400 font-semibold">Login Pend</span>
-            <span class="font-mono-num font-bold text-amber-800 dark:text-amber-300">${appLoginPendingNum.toLocaleString()} (${appPendPctOverall})</span>
-          </div>
-        `;
-      }
-
-      renderSemiCircleChart(
-        totalTasksNum,
-        completedTasksNum,
-        pendingTasksNum
-      );
+      renderSemiCircleChart({
+        totalTasks: totalTasksNum,
+        completedTasks: completedTasksNum,
+        pendingTasks: pendingTasksNum,
+        appLoginDone: appLoginDoneNum,
+        appLoginPending: appLoginPendingNum,
+        zeroTaskCenters: zeroTaskNum
+      });
 
       document.getElementById('liveOpsKpiGrid').innerHTML = `
         <div class="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
@@ -2048,25 +2027,82 @@
       `;
     }
 
-    function renderSemiCircleChart(total, completed, pending) {
+    function renderSemiCircleChart(input) {
       const dark = isDarkMode();
       const canvas = document.getElementById('liveOpsSemiCircleChart');
       if (!canvas) return;
+
+      const payload = typeof input === 'object' && input !== null
+        ? input
+        : {
+            totalTasks: Number(arguments[0] || 0),
+            completedTasks: Number(arguments[1] || 0),
+            pendingTasks: Number(arguments[2] || 0),
+            appLoginDone: 0,
+            appLoginPending: 0,
+            zeroTaskCenters: 0
+          };
+
+      const segments = [
+        {
+          label: 'Completed Task',
+          value: Math.max(0, Number(payload.completedTasks || 0)),
+          color: dark ? '#10b981' : '#059669'
+        },
+        {
+          label: 'Pending Task',
+          value: Math.max(0, Number(payload.pendingTasks || 0)),
+          color: dark ? '#f43f5e' : '#e11d48'
+        },
+        {
+          label: 'App Login Done',
+          value: Math.max(0, Number(payload.appLoginDone || 0)),
+          color: dark ? '#3b82f6' : '#1d4ed8'
+        },
+        {
+          label: 'App Login Pend',
+          value: Math.max(0, Number(payload.appLoginPending || 0)),
+          color: dark ? '#f59e0b' : '#d97706'
+        },
+        {
+          label: '0-Task Centers',
+          value: Math.max(0, Number(payload.zeroTaskCenters || 0)),
+          color: dark ? '#8b5cf6' : '#7c3aed'
+        }
+      ];
+
+      const sumAll = segments.reduce((acc, item) => acc + item.value, 0);
+      const hasData = sumAll > 0;
+
+      const legendEl = document.getElementById('semiCircleLegendList');
+      if (legendEl) {
+        legendEl.innerHTML = segments.map(seg => {
+          const pctStr = sumAll > 0 ? ((seg.value / sumAll) * 100).toFixed(1) + '%' : '0.0%';
+          return `
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${seg.color};"></span>
+                <span class="text-slate-700 dark:text-slate-300 font-medium truncate">${seg.label}</span>
+              </div>
+              <span class="font-mono-num font-bold text-slate-900 dark:text-white shrink-0">${seg.value.toLocaleString()} <span class="text-[10px] text-slate-500 dark:text-slate-400">(${pctStr})</span></span>
+            </div>
+          `;
+        }).join('');
+      }
 
       if (liveOpsChartInstance) {
         liveOpsChartInstance.destroy();
       }
 
-      const hasData = total > 0;
-      const chartData = hasData ? [completed, pending] : [0, 1];
+      const chartData = hasData ? segments.map(s => s.value) : [0, 1];
       const chartColors = hasData
-        ? [dark ? '#10b981' : '#059669', dark ? '#334155' : '#cbd5e1']
+        ? segments.map(s => s.color)
         : [dark ? '#1e293b' : '#e2e8f0', dark ? '#1e293b' : '#e2e8f0'];
 
       liveOpsChartInstance = new Chart(canvas, {
         type: 'doughnut',
         data: {
-          labels: ['Task Completed', 'Task Pending'],
+          labels: hasData ? segments.map(s => s.label) : ['No Data', 'Empty'],
           datasets: [{
             data: chartData,
             backgroundColor: chartColors,
@@ -2080,8 +2116,8 @@
           maintainAspectRatio: false,
           rotation: -90,
           circumference: 180,
-          cutout: '74%',
-          animation: { duration: 400 },
+          cutout: '72%',
+          animation: { duration: 350 },
           plugins: {
             legend: { display: false },
             tooltip: {
@@ -2089,7 +2125,7 @@
               callbacks: {
                 label: function(ctx) {
                   const val = Number(ctx.parsed || 0);
-                  const pct = total > 0 ? ((val / total) * 100).toFixed(2) : "0.00";
+                  const pct = sumAll > 0 ? ((val / sumAll) * 100).toFixed(2) : "0.00";
                   return `${ctx.label}: ${val.toLocaleString()} (${pct}%)`;
                 }
               }
