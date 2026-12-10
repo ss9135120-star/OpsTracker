@@ -2001,7 +2001,15 @@
       });
 
       const firstColHeader = activeLiveOpsShift === "ALL" ? "SHIFT / EXAM DAY" : "RM NAME";
+      const topTableBannerText = activeLiveOpsShift === "ALL"
+        ? `ALL SHIFTS BREAKDOWN (${shifts.length} SHIFTS)`
+        : `${escapeHtml(pillLabel)} — RM BREAKDOWN`;
+
       document.getElementById('liveOpsTableContainer').innerHTML = `
+        <div class="px-3.5 py-2 bg-slate-100 dark:bg-slate-800/90 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">${topTableBannerText}</span>
+          <span class="text-[10px] font-mono-num font-semibold text-slate-500 dark:text-slate-400">${tableRows.length} ${activeLiveOpsShift === "ALL" ? "Shifts" : "RMs"}</span>
+        </div>
         <div class="overflow-x-auto max-h-80">
           <table class="w-full text-left border-collapse text-xs">
             <thead class="bg-[#0f172a] dark:bg-slate-800 text-white text-[10px] uppercase font-bold tracking-wider sticky top-0 z-10">
@@ -2025,7 +2033,6 @@
                     ${activeLiveOpsShift === 'ALL' ? `onclick="selectShiftByIndex(${row.shiftIndex})"` : ''}>
                   <td class="py-2.5 px-3">
                     <div class="font-semibold text-slate-900 dark:text-white">${escapeHtml(row.label)}</div>
-                    <div class="text-[10px] text-slate-500 dark:text-slate-400">${escapeHtml(row.subLabel)}</div>
                   </td>
                   <td class="py-2.5 px-2 text-center font-mono-num">${Number(row.totalCenters).toLocaleString()}</td>
                   <td class="py-2.5 px-2 text-center font-mono-num font-bold">${Number(row.totalTasks).toLocaleString()}</td>
@@ -2058,12 +2065,8 @@
       const payload = typeof input === 'object' && input !== null
         ? input
         : {
-            totalTasks: Number(arguments[0] || 0),
             completedTasks: Number(arguments[1] || 0),
-            pendingTasks: Number(arguments[2] || 0),
-            appLoginDone: 0,
-            appLoginPending: 0,
-            zeroTaskCenters: 0
+            pendingTasks: Number(arguments[2] || 0)
           };
 
       const segments = [
@@ -2076,21 +2079,6 @@
           label: 'Pending Task',
           value: Math.max(0, Number(payload.pendingTasks || 0)),
           color: dark ? '#f43f5e' : '#e11d48'
-        },
-        {
-          label: 'App Login Done',
-          value: Math.max(0, Number(payload.appLoginDone || 0)),
-          color: dark ? '#3b82f6' : '#1d4ed8'
-        },
-        {
-          label: 'App Login Pend',
-          value: Math.max(0, Number(payload.appLoginPending || 0)),
-          color: dark ? '#f59e0b' : '#d97706'
-        },
-        {
-          label: '0-Task Centers',
-          value: Math.max(0, Number(payload.zeroTaskCenters || 0)),
-          color: dark ? '#8b5cf6' : '#7c3aed'
         }
       ];
 
