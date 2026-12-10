@@ -2173,27 +2173,29 @@
         {
           label: 'App Login Done',
           value: loginDone,
-          color: dark ? '#3b82f6' : '#1d4ed8'
+          color: dark ? '#3b82f6' : '#1d4ed8',
+          inDonut: true
         },
         {
           label: 'Login Pending',
           value: loginPend,
-          color: dark ? '#f59e0b' : '#d97706'
+          color: dark ? '#f59e0b' : '#d97706',
+          inDonut: true
         },
         {
           label: '0-Task Centers',
           value: zeroTask,
-          color: dark ? '#8b5cf6' : '#7c3aed'
+          color: dark ? '#8b5cf6' : '#7c3aed',
+          inDonut: false
         }
       ];
 
-      const totalCircle = items.reduce((a, b) => a + b.value, 0);
-      const hasData = totalCircle > 0;
+      const hasData = totalCenters > 0 || loginDone > 0 || loginPend > 0 || zeroTask > 0;
 
       const legendEl = document.getElementById('centerLoginLegendList');
       if (legendEl) {
         legendEl.innerHTML = items.map(it => {
-          const pct = totalCircle > 0 ? ((it.value / totalCircle) * 100).toFixed(1) + '%' : '0.0%';
+          const pct = totalCenters > 0 ? ((it.value / totalCenters) * 100).toFixed(2) + '%' : '0.00%';
           return `
             <div class="flex items-center justify-between gap-2 whitespace-nowrap">
               <div class="flex items-center gap-1.5">
@@ -2210,14 +2212,17 @@
         liveOpsCenterLoginChartInstance.destroy();
       }
 
+      const donutItems = items.filter(i => i.inDonut);
+      const donutSum = donutItems.reduce((a, b) => a + b.value, 0);
+
       liveOpsCenterLoginChartInstance = new Chart(canvas, {
         type: 'doughnut',
         data: {
-          labels: hasData ? items.map(i => i.label) : ['No Data'],
+          labels: donutSum > 0 ? donutItems.map(i => i.label) : ['No Data'],
           datasets: [{
-            data: hasData ? items.map(i => i.value) : [1],
-            backgroundColor: hasData
-              ? items.map(i => i.color)
+            data: donutSum > 0 ? donutItems.map(i => i.value) : [1],
+            backgroundColor: donutSum > 0
+              ? donutItems.map(i => i.color)
               : [dark ? '#1e293b' : '#e2e8f0'],
             borderColor: dark ? '#111827' : '#ffffff',
             borderWidth: 2,
@@ -2232,11 +2237,11 @@
           plugins: {
             legend: { display: false },
             tooltip: {
-              enabled: hasData,
+              enabled: donutSum > 0,
               callbacks: {
                 label: function(ctx) {
                   const val = Number(ctx.parsed || 0);
-                  const pct = totalCircle > 0 ? ((val / totalCircle) * 100).toFixed(2) : '0.00';
+                  const pct = totalCenters > 0 ? ((val / totalCenters) * 100).toFixed(2) : '0.00';
                   return `${ctx.label}: ${val.toLocaleString()} (${pct}%)`;
                 }
               }
