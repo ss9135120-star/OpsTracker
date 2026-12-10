@@ -572,7 +572,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">Live Task Status & Shift Breakdown</h3>
-              <p id="liveOpsSubLabel" class="text-[11px] text-slate-500 dark:text-slate-400">Synced directly from Ops Dashboard Sheet</p>
+              
             </div>
             <div class="flex items-center gap-2">
               <select id="liveOpsShiftSelect" onchange="onLiveOpsShiftChange(this.value)"
@@ -583,16 +583,16 @@
           </div>
 
           <!-- SEMI-CIRCLE GAUGE + 6 KPI CARDS -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
             <!-- Semi-Circle Task Gauge Card -->
-            <div class="lg:col-span-5 border border-slate-200 dark:border-slate-800 rounded-xl p-4 bg-slate-50/70 dark:bg-slate-800/40 flex flex-col justify-between">
+            <div class="lg:col-span-6 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 bg-slate-50/70 dark:bg-slate-800/40 flex flex-col justify-between">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Task Completion Status</span>
                 <span id="semiCircleShiftPill" class="text-[10px] font-mono-num font-bold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800">OVERALL</span>
               </div>
 
               <div class="grid grid-cols-12 gap-2 items-center mt-2">
-                <div class="col-span-7 relative h-36 w-full flex items-center justify-center">
+                <div class="col-span-6 relative h-36 w-full flex items-center justify-center">
                   <canvas id="liveOpsSemiCircleChart"></canvas>
                   <div class="pointer-events-none absolute inset-x-0 bottom-2 flex flex-col items-center justify-center">
                     <span id="semiCircleCenterPct" class="text-xl font-extrabold font-mono-num text-slate-900 dark:text-white leading-none">0.00%</span>
@@ -600,7 +600,7 @@
                   </div>
                 </div>
 
-                <div id="semiCircleLegendList" class="col-span-5 space-y-1.5 text-[11px]"></div>
+                <div id="semiCircleLegendList" class="col-span-6 space-y-1.5 text-[10.5px]"></div>
               </div>
 
               <div class="grid grid-cols-3 gap-2 pt-3 mt-2 border-t border-slate-200 dark:border-slate-700 text-center">
@@ -620,7 +620,7 @@
             </div>
 
             <!-- 6 KPI Summary Cards -->
-            <div id="liveOpsKpiGrid" class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+            <div id="liveOpsKpiGrid" class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
           </div>
 
           <!-- Shift-wise / RM-wise Table -->
@@ -2079,12 +2079,12 @@
         legendEl.innerHTML = segments.map(seg => {
           const pctStr = sumAll > 0 ? ((seg.value / sumAll) * 100).toFixed(1) + '%' : '0.0%';
           return `
-            <div class="flex items-center justify-between gap-1.5">
-              <div class="flex items-center gap-1.5 min-w-0">
+            <div class="flex items-center justify-between gap-2 whitespace-nowrap">
+              <div class="flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${seg.color};"></span>
-                <span class="text-slate-700 dark:text-slate-300 font-medium truncate">${seg.label}</span>
+                <span class="text-slate-700 dark:text-slate-300 font-medium">${seg.label}</span>
               </div>
-              <span class="font-mono-num font-bold text-slate-900 dark:text-white shrink-0">${seg.value.toLocaleString()} <span class="text-[10px] text-slate-500 dark:text-slate-400">(${pctStr})</span></span>
+              <span class="font-mono-num font-bold text-slate-900 dark:text-white">${seg.value.toLocaleString()} <span class="text-[10px] text-slate-500 dark:text-slate-400">(${pctStr})</span></span>
             </div>
           `;
         }).join('');
