@@ -2006,12 +2006,12 @@
         : `${escapeHtml(pillLabel)} — RM BREAKDOWN`;
 
       document.getElementById('liveOpsTableContainer').innerHTML = `
-        <div class="px-4 py-2.5 bg-gradient-to-r from-slate-100 via-blue-50/60 to-slate-100 dark:from-slate-800/95 dark:via-blue-950/35 dark:to-slate-800/95 border-b border-slate-200 dark:border-slate-700/90 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-900 dark:text-slate-100">${topTableBannerText}</span>
+        <div class="px-4 py-2.5 bg-gradient-to-r from-[#0f172a] via-[#172554] to-[#1e3a8a] text-white border-b border-slate-700/80 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-white truncate">${topTableBannerText}</span>
           </div>
-          <span class="text-[10px] font-mono-num font-bold px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-900 text-blue-800 dark:text-blue-300 border border-blue-200/90 dark:border-blue-800/80 shadow-2xs">${tableRows.length} ${activeLiveOpsShift === "ALL" ? "Shifts" : "RMs"}</span>
+          <span class="text-[10px] font-mono-num font-bold px-2.5 py-0.5 rounded-md bg-white/10 text-blue-100 border border-white/15 shrink-0">${tableRows.length} ${activeLiveOpsShift === "ALL" ? "Shifts" : "RMs"}</span>
         </div>
         <div class="overflow-x-auto max-h-80">
           <table class="w-full text-left border-collapse text-xs">
