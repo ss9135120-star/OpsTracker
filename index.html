@@ -1903,12 +1903,29 @@
       let pillLabel = "OVERALL";
       let tableRows = [];
 
+      // Helper: Count center-level App Login Done (if >=1 phone logged in / downloaded data,
+      // including 0-task centers where data download is already completed)
+      const calcCenterLogin = (totalC, rawDone, rawPend, zeroC) => {
+        const tc = Math.max(0, Number(totalC) || 0);
+        const zc = Math.max(0, Number(zeroC) || 0);
+        const rd = Math.max(0, Number(rawDone) || 0);
+        const rp = rawPend !== undefined && rawPend !== null ? Math.max(0, Number(rawPend) || 0) : Math.max(0, tc - rd);
+        // When 0-task centers had login/download completed, backend excludes them from rawDone;
+        // credit up to zeroC centers into loginDone so pending reflects only true non-downloaded centers
+        const creditZero = Math.min(zc, rp);
+        const done = Math.min(tc, rd + creditZero);
+        const pend = Math.max(0, tc - done);
+        const pendPct = tc > 0 ? ((pend / tc) * 100).toFixed(2) + "%" : "0.00%";
+        const donePct = tc > 0 ? ((done / tc) * 100).toFixed(2) + "%" : "0.00%";
+        return { done, pend, pendPct, donePct };
+      };
+
       if (activeLiveOpsShift === "ALL") {
         metrics = data.overall;
         pillLabel = `ALL SHIFTS (${shifts.length})`;
         tableRows = shifts.map((s, idx) => {
-          const appPendPct = s.totalCenters > 0 ? ((s.appLoginPending / s.totalCenters) * 100).toFixed(2) + "%" : "0.00%";
           const zeroC = (s.rms || []).reduce((acc, r) => acc + (Number(r.centerZeroTask) || 0), 0);
+          const loginCalc = calcCenterLogin(s.totalCenters, s.appLoginDone, s.appLoginPending, zeroC);
           return {
             shiftIndex: idx,
             label: s.shiftName,
@@ -1918,9 +1935,9 @@
             completedTasks: s.completedTasks,
             pendingTasks: s.pendingTasks,
             centerZeroTask: zeroC,
-            appLoginDone: s.appLoginDone,
-            appLoginPending: s.appLoginPending,
-            appLoginPendingPct: appPendPct,
+            appLoginDone: loginCalc.done,
+            appLoginPending: loginCalc.pend,
+            appLoginPendingPct: loginCalc.pendPct,
             taskPendingPct: Number(s.pendingPct || 0).toFixed(2) + "%",
             taskCompletedPctNum: Number(s.completedPct || 0)
           };
@@ -1930,21 +1947,23 @@
         const s = shifts[idx];
         if (!s) return;
         const zeroC = (s.rms || []).reduce((acc, r) => acc + (Number(r.centerZeroTask) || 0), 0);
+        const shiftLogin = calcCenterLogin(s.totalCenters, s.appLoginDone, s.appLoginPending, zeroC);
         metrics = {
           totalCenters: s.totalCenters,
           totalTasks: s.totalTasks,
           completedTasks: s.completedTasks,
           pendingTasks: s.pendingTasks,
           centerZeroTask: zeroC,
-          appLoginDone: s.appLoginDone,
-          appLoginPending: s.appLoginPending,
+          appLoginDone: shiftLogin.done,
+          appLoginPending: shiftLogin.pend,
           completedPct: s.completedPct,
           pendingPct: s.pendingPct,
-          appLoginPendingPct: s.totalCenters > 0 ? Number(((s.appLoginPending / s.totalCenters) * 100).toFixed(2)) : 0
+          appLoginPendingPct: s.totalCenters > 0 ? Number(((shiftLogin.pend / s.totalCenters) * 100).toFixed(2)) : 0
         };
         pillLabel = s.shiftName;
         tableRows = (s.rms || []).map(r => {
           const compPct = r.totalTasks > 0 ? Number(((r.completedTasks / r.totalTasks) * 100).toFixed(2)) : 0;
+          const rmLogin = calcCenterLogin(r.totalCenters, r.appLoginDone, r.appLoginPending, r.centerZeroTask);
           return {
             label: r.rmName,
             subLabel: s.shiftName,
@@ -1953,9 +1972,9 @@
             completedTasks: r.completedTasks,
             pendingTasks: r.pendingTasks,
             centerZeroTask: r.centerZeroTask,
-            appLoginDone: r.appLoginDone,
-            appLoginPending: r.appLoginPending,
-            appLoginPendingPct: Number(r.appLoginPendingPct || 0).toFixed(2) + "%",
+            appLoginDone: rmLogin.done,
+            appLoginPending: rmLogin.pend,
+            appLoginPendingPct: rmLogin.pendPct,
             taskPendingPct: Number(r.taskPendingPct || 0).toFixed(2) + "%",
             taskCompletedPctNum: compPct
           };
@@ -1966,9 +1985,10 @@
       const completedTasksNum = Number(metrics.completedTasks || 0);
       const pendingTasksNum = Number(metrics.pendingTasks || 0);
       const totalCentersNum = Number(metrics.totalCenters || 0);
-      const appLoginDoneNum = Number(metrics.appLoginDone || 0);
-      const appLoginPendingNum = Number(metrics.appLoginPending ?? Math.max(totalCentersNum - appLoginDoneNum, 0));
       const zeroTaskNum = Number(metrics.centerZeroTask || 0);
+      const overallLoginCalc = calcCenterLogin(totalCentersNum, metrics.appLoginDone, metrics.appLoginPending, zeroTaskNum);
+      const appLoginDoneNum = overallLoginCalc.done;
+      const appLoginPendingNum = overallLoginCalc.pend;
 
       const appDonePct = totalCentersNum > 0
         ? ((appLoginDoneNum / totalCentersNum) * 100).toFixed(2) + "%"
@@ -2682,8 +2702,10 @@
         const done = r.taskCompleted;
         const pend = r.taskPending;
         const zeroC = r.zeroTaskCenters;
-        const lDone = r.appLoginDone;
-        const lPend = r.appLoginPending > 0 ? r.appLoginPending : Math.max(0, c - lDone);
+        const rawPend = r.appLoginPending > 0 ? r.appLoginPending : Math.max(0, c - r.appLoginDone);
+        const creditZero = Math.min(zeroC, rawPend);
+        const lDone = Math.min(c, r.appLoginDone + creditZero);
+        const lPend = Math.max(0, c - lDone);
 
         sumCenters += c;
         sumTotal += tot;
@@ -2755,20 +2777,26 @@
               appLoginPending: 0
             };
           }
-          const lPend = row.appLoginPending > 0 ? row.appLoginPending : Math.max(0, row.totalCenter - row.appLoginDone);
+          const rawPend = row.appLoginPending > 0 ? row.appLoginPending : Math.max(0, row.totalCenter - row.appLoginDone);
+          const creditZero = Math.min(row.zeroTaskCenters, rawPend);
+          const lDone = Math.min(row.totalCenter, row.appLoginDone + creditZero);
+          const lPend = Math.max(0, row.totalCenter - lDone);
           vendorAggMap[key].totalCenter += row.totalCenter;
           vendorAggMap[key].totalTask += row.totalTask;
           vendorAggMap[key].taskCompleted += row.taskCompleted;
           vendorAggMap[key].taskPending += row.taskPending;
           vendorAggMap[key].zeroTaskCenters += row.zeroTaskCenters;
-          vendorAggMap[key].appLoginDone += row.appLoginDone;
+          vendorAggMap[key].appLoginDone += lDone;
           vendorAggMap[key].appLoginPending += lPend;
         });
 
         rowsToRender = Object.values(vendorAggMap).sort((a, b) => b.taskPending - a.taskPending);
       } else {
         rowsToRender = visibleRows.map(row => {
-          const lPend = row.appLoginPending > 0 ? row.appLoginPending : Math.max(0, row.totalCenter - row.appLoginDone);
+          const rawPend = row.appLoginPending > 0 ? row.appLoginPending : Math.max(0, row.totalCenter - row.appLoginDone);
+          const creditZero = Math.min(row.zeroTaskCenters, rawPend);
+          const lDone = Math.min(row.totalCenter, row.appLoginDone + creditZero);
+          const lPend = Math.max(0, row.totalCenter - lDone);
           return {
             name: row.rmName,
             subText: `${row.phase} • ${row.examDate}`,
@@ -2777,7 +2805,7 @@
             taskCompleted: row.taskCompleted,
             taskPending: row.taskPending,
             zeroTaskCenters: row.zeroTaskCenters,
-            appLoginDone: row.appLoginDone,
+            appLoginDone: lDone,
             appLoginPending: lPend
           };
         });
